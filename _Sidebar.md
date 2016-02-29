@@ -1,5 +1,6 @@
 # General
 - [[Configuration|Configuration-and-runtime-environment]]
+- [[Component Status|Component-status]]
 
 # Developer
 - [[Adding a document processor|Adding-a-document-processor]]
