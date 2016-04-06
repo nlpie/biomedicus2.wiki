@@ -1,6 +1,5 @@
 In order to process documents, we make an implementation of the DocumentProcessor interface.
 ```
-#!java
 import edu.umn.biomedicus.common.DocumentProcessor;
 
 @DocumentScoped
@@ -31,7 +30,6 @@ Injecting dependencies into DocumentProcessors
 ----------------------------------------------
 Because document processors are instantiated once per document, it may be necessary to load large models only once per application.
 ```
-#!java
 @Singleton
 class UmlsConceptDictionary {
 
@@ -48,8 +46,6 @@ class UmlsConceptDictionary {
 Here we have created a model class called UmlsConceptDictionary. You can see that it is annotated with the Singleton annotation, meaning that it will be instantiated once per application run. We can then inject that UmlsConceptDictionary back into our DocumentProcessor. Guice will recognize that DictionaryConceptRecognizer needs UmlsConceptDictionary and will automatically inject the instance of that class.
 
 ```
-#!java
-
 @DocumentScoped
 class DictionaryConceptRecognizer implements DocumentProcessor {
     private final Document document;
