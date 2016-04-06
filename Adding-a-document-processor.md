@@ -24,7 +24,11 @@ Here you can see we have made a class called DictionaryConceptRecognizer which i
 
 Running our document processor in UIMA
 --------------------------------------
-In order to run our document processor, we create an annotation engine descriptor. There is a template for the annotation engine descriptor located at distribution/src/main/templates/DocumentProcessorAnnotator.xml. Copy this descriptor to distribution/src/main/resources/ae/annotator, the standard place for AE descriptors in BioMedICUS and give it a name describing your document processor. Edit the fields on the descriptor, putting the full class name like edu.umn.biomedicus.processing.concepts.DictionaryConceptRecognizer into the documentProcessor configuration parameter setting value. This AE can then be imported into a CPE or loading in the CPM configurator like any other analysis engine.
+In order to run our document processor, we create an annotation engine descriptor. There is a template for the annotation engine descriptor located at distribution/src/main/templates/DocumentProcessorAnnotator.xml. Copy this descriptor to distribution/src/main/resources/ae/annotator, the standard place for AE descriptors in BioMedICUS and give it a name describing your document processor. Edit the fields on the descriptor, putting the full class name like edu.umn.biomedicus.processing.DictionaryConceptRecognizer into the documentProcessor configuration parameter setting value. This AE can then be imported into a CPE or loading in the CPM configurator like any other analysis engine.
+
+Parameterizing the document processor
+=====================================
+In order to add parameters to the document processor, we have two options. First, we can add parameters in the Descriptor above, and retrieve them by injecting the edu.umn.biomedicus.application.ProcessorSettings class. Second, we can add the parameters to the biomedicus configuration and retrieve them by injecting the edu.umn.biomedicus.application.BiomedicusConfiguration class.
 
 Injecting dependencies into DocumentProcessors
 ----------------------------------------------
