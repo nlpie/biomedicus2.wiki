@@ -1,11 +1,12 @@
-Logging is done using Log4j2. In order to added a logger add the following to your class:
+Logging is done using slf4j. In order to added a logger add the following to your class:
 
-    import org.apache.logging.log4j.LogManager;
-    import org.apache.logging.log4j.Logger;
+    import org.slf4j.Logger;
+    import org.slf4j.LoggerFactory;
 
     public class AClass {
-        private static final Logger LOGGER = LogManager.getLogger();
+        private static final Logger LOGGER = LoggerFactory.getLogger(AClass.class);
     
     }
 
-Then if you edit the file biomedicus-core/src/main/resources/log4j2.xml you can add additional loggers or log levels.
+
+By default, in the BioMedICUS release, this is bound to a log4j2 implementation and configured using the logs/logging.xml file.
