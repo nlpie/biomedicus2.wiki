@@ -3,11 +3,11 @@
 - [[Component Status|Component-status]]
 - [[Model Files]]
 - [[Standard Types]]
+- [[Logging|Logging]]
 
 # Developer
 - [[Adding a document processor|Adding-a-document-processor]]
 - [[Adding to the type system|Adding-to-the-type-system]]
-- [[Logging|Logging]]
 - [[Vocabulary/Word Indexes|Vocabulary-and-Word-Indexes]]
 - [[Configuration and Settings|Configuration-and-Settings]]
 - [[Labels and Type System|Labels-and-Type-System]]
