@@ -7,7 +7,7 @@
 - [[Adding to the type system|Adding-to-the-type-system]]
 - [[Logging|Logging]]
 - [[Settings|Settings]]
-- [[Vocabulary/Word Indexes|vocabulary-word-indexes]]
+- [[Vocabulary/Word Indexes|Vocabulary-and-Word-Indexes]]
 
 ### Training Models
 - [[Training acronym annotator|Training-acronym-annotator]]
