@@ -15,3 +15,6 @@
 
 ### Training Models
 - [[Training acronym annotator|Training-acronym-annotator]]
+
+# Other
+- [[Contact]]
