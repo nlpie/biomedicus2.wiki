@@ -12,7 +12,7 @@ Gets collapsed to concepts.phrases.path, concepts.norms.path.
 
 Settings that end in ".path" get automatically resolved against the data directory if they are relative paths, otherwise they are used as absolute paths.
 
-## Accessing settings from DocumentProcessors or any injected class
+## Injecting settings
 To retrieve a setting from a DocumentProcessor or any other injected class, use an injected variable like so:
 
     public class ConceptsModel {
