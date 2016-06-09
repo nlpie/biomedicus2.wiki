@@ -9,6 +9,7 @@
 - [[Logging|Logging]]
 - [[Vocabulary/Word Indexes|Vocabulary-and-Word-Indexes]]
 - [[Configuration and Settings|Configuration-and-Settings]]
+- [[Labels and Type System|Labels-and-Type-System]]
 
 
 ### Training Models
