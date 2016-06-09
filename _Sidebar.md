@@ -2,6 +2,7 @@
 - [[Configuration|Configuration-and-runtime-environment]]
 - [[Component Status|Component-status]]
 - [[Model Files]]
+- [[Standard Types]]
 
 # Developer
 - [[Adding a document processor|Adding-a-document-processor]]
