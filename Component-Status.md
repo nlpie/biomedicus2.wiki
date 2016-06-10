@@ -1,16 +1,17 @@
-| Component               | Method                     | Status      |
-| ----------------------- | -------------------------- | ----------- |
-| Rtf reader              | N/A                        | production  |
-| Tokenization            | ICU Break Iterator         | production  |
-| Sentence                | OpenNLP MaxEnt             | production  |
-| Normalization           | Dictionary                 | production  |
-| Part of Speech Tagging  | TnT                        | production  |
-| Acronym Detection       | Dictionary / Probabilistic | testing     |
-| Acronym Expansion       | Contextual Sense           | testing     |
-| Misspelling Detection   | Dictionary                 | testing     |
-| Spell Correction        | Contextual Sense           | testing     |
-| Concept detection       | Dictionary                 | production  |
-| Concept disambiguation  |                            | design      |
-| Negation / Modification | Rule based                 | production  |
-| Sections                | Rule based                 | development |
-| Social/Family History   |                            | design      |
+| Component               | Method                     | Status      | Enabled by default
+| ----------------------- | -------------------------- | ----------- | ------------------
+| Rtf reader              | N/A                        | production  | yes
+| Tokenization            | Rule-based                 | production  | yes
+| Sentence                | OpenNLP MaxEnt             | production  | yes
+| Normalization           | Dictionary                 | production  | yes
+| Part of Speech Tagging  | TnT / HMM                  | production  | yes
+| Parsing                 | OpenNLP MaxEnt bottom-up   | production  | no
+| Acronym Detection       | Dictionary / Probabilistic | production  | yes
+| Acronym Expansion       | Contextual Sense           | production  | yes
+| Misspelling Detection   | Dictionary                 | testing     | yes
+| Spell Correction        | Contextual Sense           | testing     | yes
+| Concept detection       | Dictionary                 | production  | yes
+| Concept disambiguation  |                            | design      | N/A
+| Negation / Modification | Contextual Rule-based      | production  | yes
+| Sections                | Rule based                 | development | no
+| Social/Family History   |                            | design      | N/A
