@@ -11,7 +11,7 @@
 - [[Vocabulary/Word Indexes|Vocabulary-and-Word-Indexes]]
 - [[Configuration and Settings|Configuration-and-Settings]]
 - [[Labels and Type System|Labels-and-Type-System]]
-
+- [[IntelliJ Setup]]
 
 ### Training Models
 - [[Training acronym annotator|Training-acronym-annotator]]
