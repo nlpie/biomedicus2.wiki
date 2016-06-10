@@ -5,6 +5,7 @@
 - [[Model Files]]
 - [[Standard Types]]
 - [[Logging|Logging]]
+- [[UIMA Descriptors]]
 
 # Developer
 - [[Adding a document processor|Adding-a-document-processor]]
