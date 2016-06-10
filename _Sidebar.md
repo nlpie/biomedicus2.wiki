@@ -13,6 +13,7 @@
 - [[Configuration and Settings|Configuration-and-Settings]]
 - [[Labels and Type System|Labels-and-Type-System]]
 - [[IntelliJ Setup]]
+- [[Guice tips]]
 
 ### Training Models
 - [[Training acronym annotator|Training-acronym-annotator]]
