@@ -145,39 +145,11 @@ When AV starts, you can point it to the output directory ../examples/plaintext/o
 the type system that was used by the BioMedICUS pipeline, the type system is outputted to the same directory as the XMI
 files.
 
-
-
-IntelliJ IDEA Setup (Recommended)
-------------------------------------------------------------------------------------------------------------------------
-
-IntelliJ is Java IDE with a Community Edition licensed under the Apache 2.0 license developed by JetBrains S.R.O. You
-can find it [here](https://www.jetbrains.com/idea/)
-
-1. Select Import Project
-2. Browse to the folder that you cloned the biomedicus code into
-3. Select 'Import from external model' and 'Maven'
-
-
-Eclipse Setup
-------------------------------------------------------------------------------------------------------------------------
-
-Prerequisites: Install m2e. [link](http://eclipse.org/m2e/). Recent versions of Eclipse have maven included.
-
-1.  Open eclipse with a workspace folder that is not the BioMedICUS root directory.
-2.  Right click in the package explorer and select 'Import'
-3.  Expand the 'Maven' folder and select 'Existing Maven Projects'
-4.  Select the root directory of the BioMedICUS project using the 'Browse' button
-5.  Confirm that 'pom.xml' and a list of modules appear in the 'Projects' pane
-6.  Select 'Finish'
-7.  Under the 'Biomedicus' project in the 'developer' folder there are .launch files for the Annotation Viewer and the
-    Collection Processing Engine Configurator, they should be automatically included in the Run and Debug favorites.
-            
-
 Changing settings
 ------------------------------------------------------------------------------------------------------------------------
 
 The config/biomedicusConfiguration.yml contains most of the configuration parameters for the BioMedICUS system,
-including runtime settings for processing and the location of model files.
+including runtime settings for processing and the location of model files. For more information see [[Configuration-and-runtime-environment]]
 
 UIMA defines an annotator's settings in an XML descriptor file. These files are located in the "desc" folder. To change
 the behavior of any of the annotators, the available settings can be changed in the files within that folder.
