@@ -1,5 +1,6 @@
 # General
 - [[Installation / Getting Started|Installation]]
+- [[Running|Running-the-default-pipeline]]
 - [[Configuration|Configuration-and-runtime-environment]]
 - [[Component Status|Component-status]]
 - [[Model Files]]
