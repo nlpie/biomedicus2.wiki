@@ -6,6 +6,7 @@
 | Normalization           | Dictionary                 | production  | yes
 | Part of Speech Tagging  | TnT / HMM                  | production  | yes
 | Parsing                 | OpenNLP MaxEnt bottom-up   | production  | no
+| Parsing                 | Google parser              | production  | no
 | Acronym Detection       | Dictionary / Probabilistic | production  | yes
 | Acronym Expansion       | Contextual Sense           | production  | yes
 | Misspelling Detection   | Dictionary                 | testing     | yes
@@ -14,4 +15,4 @@
 | Concept disambiguation  |                            | design      | N/A
 | Negation / Modification | Contextual Rule-based      | production  | yes
 | Sections                | Rule based                 | development | no
-| Social/Family History   |                            | design      | N/A
+| Social/Family History   | Rule based                 | development | N/A
