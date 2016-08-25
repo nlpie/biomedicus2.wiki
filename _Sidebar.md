@@ -1,5 +1,5 @@
 # General
-- [[Installation]]
+- [[Installation / Getting Started|Installation]]
 - [[Configuration|Configuration-and-runtime-environment]]
 - [[Component Status|Component-status]]
 - [[Model Files]]
