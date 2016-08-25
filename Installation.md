@@ -58,4 +58,4 @@ BioMedICUS requires a corresponding set of data files. These are labeled as biom
 - Open: Models built using freely redistributable UMLS data
 - Closed: Models built using UMLS data that requires an UMLS license (includes SNOMED-CT). 
 
-Once you have downloaded the data files, either extract to the data folder in the biomedicus home directory or extract somewhere on your system and set the data directory using a method like setting BIOMEDICUS_JAVA_OPTS="-Dbiomedicus.paths.data=" (for more information see [[Configuration]]).
+Once you have downloaded the data files, either extract to the data folder in the biomedicus home directory or extract somewhere on your system and set the data directory using a method like setting BIOMEDICUS_JAVA_OPTS="-Dbiomedicus.paths.data=" (for more information see [[Configuration-and-runtime-environment]]).
