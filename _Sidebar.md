@@ -9,6 +9,7 @@
 - [[UIMA Descriptors]]
 
 # Developer
+- [[Building from Source|Building-from-source]]
 - [[Adding a document processor|Adding-a-document-processor]]
 - [[Adding to the type system|Adding-to-the-type-system]]
 - [[Vocabulary/Word Indexes|Vocabulary-and-Word-Indexes]]
