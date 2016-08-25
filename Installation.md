@@ -47,20 +47,15 @@ At a command prompt, change directories to where you want to install BioMedICUS,
 
 Notes: 
 
-*    FYI: This clone command will create a subdirectory called 'biomedicus' in the current working directory and create
+*    This clone command will create a subdirectory called 'biomedicus' in the current working directory and create
      a git repository under that subdirectory.
 
 
 Downloading Large Model Files
 ------------------------------------------------------------------------------------------------------------------------
+BioMedICUS requires a corresponding set of data files. These are labeled as biomedicus-${open/umls}-data-${version}. There are two versions of the data:
 
-After having checked out biomedicus from git using the steps above, you will need to download the models file for the
-version of biomedicus you are running. You can download the data zip at
-[http://athena.ahc.umn.edu/biomedicus-downloads/](http://athena.ahc.umn.edu/biomedicus-downloads/).
-There are two options, the first is an open data set which is freely licensed UMLS data, the second zip is a umls data
-set which uses SNOMED data and requires you to log in to a NIH UTS account to verify your UMLS Metathesaurus License.
-After extracting, set the BIOMEDICUS_JAVA_OPTS java parameter biomedicus.paths.data to the location of the
-extracted data. If you are using a release version of BioMedICUS, you may instead set the paths.data configuration
-property in config/biomedicusConfiguration.yml to the location of the BioMedICUS data.
+- Open: Models built using freely redistributable UMLS data
+- Closed: Models built using UMLS data that requires an UMLS license (includes SNOMED-CT). 
 
-    export BIOMEDICUS_JAVA_OPTS=-Dbiomedicus.paths.data=[location of data]
+Once you have downloaded the data files, either extract to the data folder in the biomedicus home directory or extract somewhere on your system and set the data directory using a method like setting BIOMEDICUS_JAVA_OPTS="-Dbiomedicus.paths.data=" (for more information see [[Configuration]]).
