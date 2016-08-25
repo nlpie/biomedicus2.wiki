@@ -62,4 +62,4 @@ Once you have downloaded the data files, either extract to the data folder in th
 
 Next Steps
 ----------
-After 
+After you have a working release of BioMedICUS, either by downloading a release version or by (building from source)[[Building-from-source]], see (running BioMedICUS)[[Running-BioMedICUS]] for information on how to run the processing pipeline.
