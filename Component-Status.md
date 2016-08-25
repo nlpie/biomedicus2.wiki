@@ -1,6 +1,6 @@
-| Component               | Method                     | Status      | Enabled by default
+| Component               | Method                     | Status      | Default pipeline
 | ----------------------- | -------------------------- | ----------- | ------------------
-| Rtf reader              | N/A                        | production  | yes
+| Rtf reader              | N/A                        | production  | N/A
 | Tokenization            | Rule-based                 | production  | yes
 | Sentence                | OpenNLP MaxEnt             | production  | yes
 | Normalization           | Dictionary                 | production  | yes
@@ -14,5 +14,5 @@
 | Concept detection       | Dictionary                 | production  | yes
 | Concept disambiguation  |                            | design      | N/A
 | Negation / Modification | Contextual Rule-based      | production  | yes
-| Sections                | Rule based                 | development | no
-| Social/Family History   | Rule based                 | development | N/A
+| Sections                | Rule based                 | development | yes
+| Social/Family History   | Rule based                 | development | no (requires parser)
