@@ -12,4 +12,4 @@ The options are as follows
 - -s the path to the SPECIALIST LEXICON installation
 - -u the path to the UMLS Metathesaurus installation
 
-With the single argument being the path to the output file.
+The sole argument is the path to the output file.
