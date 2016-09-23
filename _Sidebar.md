@@ -19,6 +19,7 @@
 - [[Guice tips]]
 
 ### Training Models
+- [[Building vocabulary|Building-vocabulary]]
 - [[Training acronym annotator|Training-acronym-annotator]]
 
 # Other
