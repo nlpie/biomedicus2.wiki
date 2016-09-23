@@ -1,4 +1,4 @@
-BioMedICUS uses a set of term indexes to map words, norms, and terms to integer indexes. These indexes are collectively know as the BioMedICUS vocabulary.
+BioMedICUS uses a set of term indexes to map words, norms, and terms to integer indexes. These indexes are collectively know as the BioMedICUS vocabulary. The word indexes function as the fundamental building blocks for all other models.
 
 ### Building vocabulary from UMLS and SPECIALIST
 
