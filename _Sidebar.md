@@ -17,6 +17,7 @@
 - [[Labels and Type System|Labels-and-Type-System]]
 - [[IntelliJ Setup]]
 - [[Guice tips]]
+- [[Logging|Dev-logging]]
 
 ### Training Models
 - [[Building vocabulary|Building-vocabulary]]
