@@ -2,7 +2,6 @@ In order to process documents, we make an implementation of the DocumentProcesso
 ```
 import edu.umn.biomedicus.common.DocumentProcessor;
 
-@DocumentScoped
 class DictionaryConceptRecognizer implements DocumentProcessor {
     private final Document document;
     @Inject
@@ -50,7 +49,6 @@ class UmlsConceptDictionary {
 Here we have created a model class called UmlsConceptDictionary. You can see that it is annotated with the Singleton annotation, meaning that it will be instantiated once per application run. We can then inject that UmlsConceptDictionary back into our DocumentProcessor. Guice will recognize that DictionaryConceptRecognizer needs UmlsConceptDictionary and will automatically inject the instance of that class.
 
 ```
-@DocumentScoped
 class DictionaryConceptRecognizer implements DocumentProcessor {
     private final Document document;
     private final UmlsConceptDictionary umlsConceptDictionary;
