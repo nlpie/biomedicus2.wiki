@@ -18,7 +18,6 @@
 - [[IntelliJ Setup]]
 - [[Guice tips]]
 - [[Logging|Dev-logging]]
-- [[Code Conventions|Code-conventions]]
 
 ### Training Models
 - [[Building vocabulary|Building-vocabulary]]
