@@ -4,7 +4,7 @@ Spacing and formatting should use defaults for IntelliJ idea, except with option
 Should ideally...
 - take 0 or 1 arguments, and try to minimize, and if they're taking 5+ arguments consider creating a class.
 - not modify the values of their arguments, unless necessary. If they do it needs to be well documented. If a method is returning something it needs to be the return value of the method.
-- fit with in a single screen, but more importantly they should 
+- fit with in a single screen, have a minimum number of braces.
 
 ### Performance
 - Use primitive types rather than their wrapped type: int instead of Integer
