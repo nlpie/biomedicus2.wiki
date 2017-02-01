@@ -5,8 +5,10 @@
 | Sentence                | OpenNLP MaxEnt             | production  | yes
 | Normalization           | Dictionary                 | production  | yes
 | Part of Speech Tagging  | TnT / HMM                  | production  | yes
-| Parsing                 | OpenNLP MaxEnt bottom-up   | production  | no
-| Parsing                 | Google parser              | production  | no
+| Constituency Parsing    | OpenNLP MaxEnt bottom-up   | production  | no
+|                         | Stanford                   | production  | no
+| Dependency Parsing      | Google parser              | production  | no
+|                         | Stanford                   | production  | no
 | Acronym Detection       | Dictionary / Probabilistic | production  | yes
 | Acronym Expansion       | Contextual Sense           | production  | yes
 | Misspelling Detection   | Dictionary                 | testing     | yes
