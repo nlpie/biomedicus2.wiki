@@ -1,4 +1,5 @@
 # General
+- [[Home|]]
 - [[Installation / Getting Started|Installation]]
 - [[Running|Running-BioMedICUS]]
 - [[Configuration|Configuration-and-runtime-environment]]
