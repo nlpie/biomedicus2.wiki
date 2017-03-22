@@ -16,8 +16,9 @@ To see what tasks the system supports, look at [[Component Status|Component-Stat
 
 Contact and Support
 ========================================================================================================================
+For issues or enhancement requests, feel free to submit to the Issues tab on GitHub.
 
-BioMedICUS has a [Google Group](https://groups.google.com/a/umn.edu/forum/#!forum/biomedicus) for contacting developers 
+BioMedICUS has a [gitter chat](https://gitter.im/biomedicus/Lobby?utm_source=share-link&utm_medium=link&utm_campaign=share-link) and a [Google Group](https://groups.google.com/a/umn.edu/forum/#!forum/biomedicus) for contacting developers 
 with questions, suggestions or feedback. Also, bug reports and feature suggestions can be submitted to the Issues tab on 
 GitHub.
 
