@@ -19,6 +19,7 @@
 - [[IntelliJ Setup]]
 - [[Guice tips]]
 - [[Logging|Dev-logging]]
+- [[Versions|Versions]]
 
 ### Training Models
 - [[Building vocabulary|Building-vocabulary]]
