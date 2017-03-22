@@ -1,5 +1,4 @@
 # General
-- [[About|About]]
 - [[Installation / Getting Started|Installation]]
 - [[Running|Running-BioMedICUS]]
 - [[Configuration|Configuration-and-runtime-environment]]
@@ -8,6 +7,7 @@
 - [[Standard Types]]
 - [[Logging|Logging]]
 - [[UIMA Descriptors]]
+- [[Versions|versions]]
 
 # Developer
 - [[Building from Source|Building-from-source]]
