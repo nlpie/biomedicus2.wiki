@@ -26,5 +26,8 @@
 - [[Building vocabulary|Building-vocabulary]]
 - [[Training acronym annotator|Training-acronym-annotator]]
 
+# Readers
+- [[MiPACQ Parse and Source Reader|Mipacq-parse-source]]
+
 # Other
 - [[Contact]]
