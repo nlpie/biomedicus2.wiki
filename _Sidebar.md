@@ -25,6 +25,7 @@
 ### Training Models
 - [[Building vocabulary|Building-vocabulary]]
 - [[Training acronym annotator|Training-acronym-annotator]]
+- [[Training sentence segmenter|Training-sentence-segmenter]]
 
 # Readers
 - [[MiPACQ Parse and Source Reader|Mipacq-parse-source]]
