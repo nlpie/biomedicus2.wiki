@@ -38,7 +38,7 @@ The following environment variables need to be set:
 Getting BioMedICUS
 ------------------------------------------------------------------------------------------------------------------------
 
-### Option A: Install prebuilt version of BioMedICUS
+### Option A [Recommended]: Install prebuilt version of BioMedICUS
 
 Download a "biomedicus-distribution-VERSION-release.zip" file from [https://github.com/nlpie/biomedicus/releases](https://github.com/nlpie/biomedicus/releases) and extract to your system. This folder contains the files necessary for running BioMedICUS.
 
