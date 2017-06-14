@@ -61,7 +61,7 @@ BioMedICUS requires a corresponding set of data files. There are two options for
 ### Option A: More comprehensive, requires UMLS License
 The recommended option for model files for BioMedICUS include SNOMED CT as well as other sources which have a more restricted license agree that prevents us from freely distributing. In order to use these you need to have a UMLS License, which our download site will verify by requiring you to log into the NIH NLM UTS's systems. If you do not have a UMLS Metathesaurus you may obtain one here: [https://uts.nlm.nih.gov/home.html#](https://uts.nlm.nih.gov/home.html#).
 
-### http://athena.ahc.umn.edu/biomedicus-downloads/
+#### http://athena.ahc.umn.edu/biomedicus-downloads/
 
 Next Steps
 ----------
