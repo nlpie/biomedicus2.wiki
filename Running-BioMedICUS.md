@@ -2,8 +2,7 @@
 Running BioMedICUS
 ------------------------------------------------------------------------------------------------------------------------
 
-Then maven install phase will create a release product in the distribution module. This directory contains all resources
-necessary to run biomedicus.
+After downloading BioMedICUS or installing using the Maven build system, there will be a release folder that contains all the necessary files to run BioMedICUS.
 
 *   config: configuration files such as .properties
 
@@ -38,13 +37,19 @@ first, you will need to create a local directory containing only the files to be
 recommend creating an output directory in a nearby location that will contain the output of the pipeline
 (e.g., ./examples/plaintext/output).
 
-Next, navigate to the "bin" directory under the BioMedICUS release product:
+To run the Collection Processing Manager, open a terminal, and browse to the root folder of the BioMedICUS installation
 
-    cd ./distribution/target/biomedicus-1.6.0-SNAPSHOT/bin
+ - Downloaded BioMedICUS:
+    
+     cd {folder biomedicus was extracted to}/biomedicus-distribution-1.6.0-release/
+ 
+ - Built BioMedICUS:
+  
+     cd {folder biomedicus was checked out to}/biomedicus/biomedicus-distribution/target/biomedicus-distribution-1.6.0-release/   
 
 Next, run the CPM.sh shell script:
 
-    ./CPM.sh
+    ./bin/CPM.sh
 
 If you have a cpe descriptor file already created, you can load the CPM descriptor by browsing to the "File" menu in the
 CPM and selecting "Open CPE Descriptor." From there a file dialog will popup and you can browse to your CPE Descriptor
