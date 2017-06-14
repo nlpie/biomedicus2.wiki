@@ -63,6 +63,11 @@ The recommended option for model files for BioMedICUS include SNOMED CT as well 
 
 #### http://athena.ahc.umn.edu/biomedicus-downloads/
 
+### Option B: Less comprehensive, does not require UMLS License
+This option does not contain some sources that the previous option has, but can be freely distributed. It is available on the releases page of our GitHub.
+
+#### https://github.com/nlpie/biomedicus/releases
+
 Next Steps
 ----------
 After you have a working release of BioMedICUS, either by downloading a release version or by [[building from source|Building-from-source]], see [[running BioMedICUS|Running-BioMedICUS]] for information on how to run the processing pipeline.
