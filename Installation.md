@@ -56,14 +56,12 @@ Notes:
 
 Downloading Large Model Files
 ------------------------------------------------------------------------------------------------------------------------
-BioMedICUS requires a corresponding set of data files. These are labeled as biomedicus-${open/umls}-data-${version}. There are two versions of the data:
+BioMedICUS requires a corresponding set of data files. There are two options for data models for BioMedICUS.
 
-- Open: Models built using freely redistributable UMLS data
-- Closed: Models built using UMLS data that requires an UMLS license (includes SNOMED-CT). 
+### Option A: More comprehensive, requires UMLS License
+The recommended option for model files for BioMedICUS include SNOMED CT as well as other sources which have a more restricted license agree that prevents us from freely distributing. In order to use these you need to have a UMLS License, which our download site will verify by requiring you to log into the NIH NLM UTS's systems. If you do not have a UMLS Metathesaurus you may obtain one here: [https://uts.nlm.nih.gov/home.html#](https://uts.nlm.nih.gov/home.html#).
 
-Once you have downloaded the data files, either extract to the data folder in the biomedicus home directory or extract somewhere on your system and set the data directory using a method like setting BIOMEDICUS_JAVA_OPTS="-Dbiomedicus.paths.data=" (for more information see [[Configuration-and-runtime-environment]]).
-
-The model files are available at [http://athena.ahc.umn.edu/biomedicus-downloads/](http://athena.ahc.umn.edu/biomedicus-downloads/).
+### http://athena.ahc.umn.edu/biomedicus-downloads/
 
 Next Steps
 ----------
