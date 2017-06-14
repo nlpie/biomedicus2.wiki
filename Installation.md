@@ -12,8 +12,8 @@ The following 3rd-party tools need to be installed to download, compile and run 
 
 ### Optional Prerequisites (for working with source code)
 
- 1.  Git: [download](http://git-scm.com) \(optional, only required for checking out the project source code\)
- 2.  Maven: [download](http://maven.apache.org) \(optional, only required for building the project from source\)
+ 1.  Git: [download](http://git-scm.com)
+ 2.  Maven: [download](http://maven.apache.org)
 
 Environment Variables
 ------------------------------------------------------------------------------------------------------------------------
