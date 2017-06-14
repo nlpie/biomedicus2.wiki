@@ -68,6 +68,18 @@ This option does not contain some sources that the previous option has, but can 
 
 #### https://github.com/nlpie/biomedicus/releases
 
+After choosing an option, extract all the files from the downloaded zip into a folder named "data" in the root directory of the BioMedICUS system above.
+
+Configuration
+-------------
+
+BioMedICUS is configured by files in the "config" folder, the main configuration being the "biomedicusConfiguration.yml" file.
+
+Launching BioMedICUS Outside of "bin/" scripts
+----------------------------------------------
+
+If you want to launch BioMedICUS without using the scripts in the bin folder, either from an IDE or from terminal, you need to specify the location of the BioMedICUS home directory using the java property -Dbiomedicus.paths.home={path-to-biomedicus}.
+
 Next Steps
 ----------
 After you have a working release of BioMedICUS, either by downloading a release version or by [[building from source|Building-from-source]], see [[running BioMedICUS|Running-BioMedICUS]] for information on how to run the processing pipeline.
