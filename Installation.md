@@ -68,6 +68,8 @@ This option does not contain some sources that the previous option has, but can 
 
 #### https://github.com/nlpie/biomedicus/releases
 
+## Installing data files
+
 After choosing an option, extract all the files from the downloaded zip into a folder named "data" in the root directory of the BioMedICUS system above.
 
 Configuration
