@@ -4,7 +4,7 @@ Prerequisites
 The following 3rd-party tools need to be installed to download, compile and run BioMedICUS:
 
  1.  Java SE Development Kit 8: [download](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
- 2. OS X or other *nix operating system, windows not officially supported.
+ 2. OS X or other *nix operating system, Windows is not officially supported, but if you are familiar with Java you should be able to get it to work.
  3. BioMedICUS currently requires around 12 gb of memory to function properly.
 
 ### Optional Prerequisites (for working with source code)
