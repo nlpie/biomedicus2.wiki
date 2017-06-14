@@ -41,8 +41,11 @@ The following environment variables need to be set:
 Getting BioMedICUS
 ------------------------------------------------------------------------------------------------------------------------
 
-If you wish to compile BioMedICUS from source, instead of using the prepackaged version above, the following 
-instructions are provided.
+### Option A: Install prebuilt version of BioMedICUS
+
+Download a "biomedicus-distribution-VERSION-release.zip" file from [https://github.com/nlpie/biomedicus/releases](https://github.com/nlpie/biomedicus/releases) and extract to your system. This folder contains the files necessary for running BioMedICUS.
+
+### Option B: Compile and install from source code
 
 At a command prompt, change directories to where you want to install BioMedICUS, and then enter:
 
