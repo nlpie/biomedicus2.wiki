@@ -75,7 +75,7 @@ After choosing an option, extract all the files from the downloaded zip into a f
 Configuration
 -------------
 
-BioMedICUS is configured by files in the "config" folder, the main configuration being the "biomedicusConfiguration.yml" file.
+BioMedICUS is configured by files in the "config" folder, the main configuration being the "biomedicusConfiguration.yml" file. More information about configuring BioMedICUS can be found on the [[Configuration|Configuration]] page.
 
 Launching BioMedICUS Outside of "bin/" Scripts
 ----------------------------------------------
