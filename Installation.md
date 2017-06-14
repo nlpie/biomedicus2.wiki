@@ -1,6 +1,3 @@
-Along with the source code, we also release distribution of all the files required to immediately start running. You can
-download this file and appropriate model files at [http://athena.ahc.umn.edu/biomedicus-downloads/](http://athena.ahc.umn.edu/biomedicus-downloads/).
-
 Prerequisites
 ------------------------------------------------------------------------------------------------------------------------
 
