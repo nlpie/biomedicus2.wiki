@@ -8,4 +8,4 @@ After "mvn install" completes, a biomedicus distribution folder named biomedicus
 
 Configure the path for the biomedicus data folder by either setting the environment variable BIOMEDICUS_DATA or setting the data variable in the biomedicus-distribution/target/biomedicus-VERSION-release/config/biomedicusConfiguration.yml file.
 
-From there, you can follow the examples in [[Running BioMedICUS|Running]].
+From there, you can follow the examples in [[Running BioMedICUS|Running BioMedICUS]].
