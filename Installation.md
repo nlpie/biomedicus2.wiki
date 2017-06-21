@@ -1,4 +1,4 @@
-** Note: for installation on a remote server with a GUI, see [[Headless Installation|Headless Installation]]
+Note: for installation on a remote server with a GUI, see [[Headless Installation|Headless Installation]]
 
 Prerequisites
 ------------------------------------------------------------------------------------------------------------------------
