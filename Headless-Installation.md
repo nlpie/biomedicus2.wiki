@@ -19,3 +19,14 @@ Download BioMedICUS from the GitHub releases page:
     100   631    0   631    0     0   2641      0 --:--:-- --:--:-- --:--:--  2651
     100 21.7M  100 21.7M    0     0  3268k      0  0:00:06  0:00:06 --:--:-- 4704k
 
+Alternatively, you can also download it to another computer and then transfer using rsync:
+
+    $ rsync -av biomedicus-distribution-1.6.0-release.zip destination-hostname:~/
+    building file list ... done
+    biomedicus-distribution-1.6.0-release.zip
+    Killed by signal 1.
+
+    sent 22770367 bytes  received 42 bytes  6505831.14 bytes/sec
+    total size is 22767430  speedup is 1.00
+
+
