@@ -1,6 +1,7 @@
 # General
 - [[Home|]]
 - [[Installation / Getting Started|Installation]]
+- [[Headless Installation|Headless Installation]]
 - [[Running|Running-BioMedICUS]]
 - [[Configuration|Configuration-and-runtime-environment]]
 - [[Component Status|Component-status]]
