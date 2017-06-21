@@ -24,6 +24,8 @@ The following environment variables need to be set:
 
         /usr/libexec/java_home
 
+        On linux, the install location will be wherever you extracted Oracle JDK download.
+
     *   Open the .bash_profile file in your favorite text editor and add the following statement:
 
         export JAVA_HOME="path-to-java-home-from-previous-step"
