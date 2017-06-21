@@ -4,15 +4,15 @@ Descriptor folders:
 
 - ae/
   
-Base folder for analysis engines, contains aggregate analysis engines.
+     Base folder for analysis engines, contains aggregate analysis engines.
 
 - ae/annotator
 
-Annotator analysis engines.
+     Annotator analysis engines.
 
 - ae/training/
 
-Annotators used for training models from human annotated data.
+     Annotators used for training models from human annotated data.
 
 - ae/util/
 
