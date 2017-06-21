@@ -16,17 +16,17 @@ Descriptor folders:
 
 - ae/util/
 
-Utility analysis engines.
+     Utility analysis engines.
 
 - ae/writer/
 
-Analysis engines for outputting data to disk.
+     Analysis engines for outputting data to disk.
 
 - cr/
 
-Collection readers, input sources for documents.
+     Collection readers, input sources for documents.
 
 - tools/
 
-The entire structure above replicated for special analysis engines that do not have typical or regular use cases.
+     The entire structure above replicated for special analysis engines that do not have typical or regular use cases.
 
