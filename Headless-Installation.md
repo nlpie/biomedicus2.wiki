@@ -29,4 +29,10 @@ Alternatively, you can also download it to another computer and then transfer us
     sent 22770367 bytes  received 42 bytes  6505831.14 bytes/sec
     total size is 22767430  speedup is 1.00
 
+Next download the biomedicus data from GitHub using the same method as above
 
+    $ curl -LO https://github.com/nlpie/biomedicus/releases/download/v1.6.0/biomedicus-data-1.6.0-umls.zip
+    % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                   Dload  Upload   Total   Spent    Left  Speed
+    100   620    0   620    0     0   2471      0 --:--:-- --:--:-- --:--:--  2480
+    100  640M  100  640M    0     0  5852k      0  0:01:52  0:01:52 --:--:-- 8570k
