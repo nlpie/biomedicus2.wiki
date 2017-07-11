@@ -2,7 +2,7 @@
 - [[Home|]]
 - [[Installation / Getting Started|Installation]]
 - [[Headless Installation|Headless Installation]]
-- [[Running|Running-BioMedICUS]]
+- [[Running BioMedICUS Examples|Running-BioMedICUS]]
 - [[Configuration|Configuration-and-runtime-environment]]
 - [[Component Status|Component-status]]
 - [[Model Files]]
