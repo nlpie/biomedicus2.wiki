@@ -1,4 +1,4 @@
-See the following if you do not have a GUI: [[Examples-without-a-GUI]]
+See the following if you do not have a GUI: [[Examples without a GUI|Examples-without-a-GUI]]
 
 
 BioMedICUS Package Contents
