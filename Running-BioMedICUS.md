@@ -1,6 +1,10 @@
+See the following if you do not have a GUI: [[Examples-without-a-GUI]]
+
 
 BioMedICUS Package Contents
 ------------------------------------------------------------------------------------------------------------------------
+
+
 
 After downloading BioMedICUS or installing using the Maven build system, there will be a release folder that contains all the necessary files to run BioMedICUS.
 
