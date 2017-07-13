@@ -1,6 +1,3 @@
-## Description
-"Label Patterns" is an expression language for finding and matching specific constructions of labeled text. It exists as an analog for regular expressions that leverages upstream processing components during search; this allows for the results of complex machine learning, large data model, and previous rule-based components to be incorporated into new search and matching operations defined by a text expression.
-
 ## How it works
 
 A label pattern is compiled from a string expression into a directed graph (or non-deterministic finite automata) of search operations. As it steps through the graph of search operations, the engine keeps track of two regions. First, there is a **search region**, which is the text that can be potentially consumed to match against the pattern. Second, there is **matched region** which defines the portion of text that has already been matched by the visited nodes of the operations graph. Each search operation in the expression has the potential to expand the matched region. It does standard regular-expression-like backtracking where if an attempted path fails, it will unwind to a previous node and attempt a new path until it finds a match.
