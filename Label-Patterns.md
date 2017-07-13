@@ -21,6 +21,10 @@ In regular expressions the atomic unit is either a character or a character grou
                 := propertyName=value
 </pre>
 
+Example:
+
+    term:DictionaryTerm{tui="T034"}
+
 ### High level constructs (in order of operation precedence)
 - Alternation: _A | B_ will attempt to match expression _A_ and if that fails will attempt to match expression _B_
 - Concatenation: _A B_ will attempt to match expression _A_ and then will attempt to match expression _B_, backtracking and trying different matches of _A_ or _B_ in case of failure.
