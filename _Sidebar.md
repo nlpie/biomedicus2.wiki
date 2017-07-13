@@ -11,6 +11,9 @@
 - [[UIMA Descriptors]]
 - [[Versions|versions]]
 
+# Features
+- [[Label Patterns|Label-patterns-overview]]
+
 # Developer
 - [[Building from Source|Building-from-source]]
 - [[Adding a document processor|Adding-a-document-processor]]
