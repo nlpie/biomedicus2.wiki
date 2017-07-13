@@ -12,12 +12,13 @@ In a match process the engine will attempt to find a match like in search, retur
 ## Constructs and elements 
 ### Atomic Unit
 In regular expressions the atomic unit is either a character or a character group. In label patterns the atomic unit is a *Type Match* defined by the following
-
-    _typeMatch_       := variableName:_typeDescription_
-                      := _typeDescription_
-    _typeDescription_ := TypeNameOrAlias{_properties_}
-                      := TypeNameOrAlias
-    
+<pre>
+<i>typeMatch</i>       := variableName:<i>typeDescription</i>
+                  := <i>typeDescription</i>
+<i>typeDescription</i> := TypeNameOrAlias{<i>properties</i>}
+                  := TypeNameOrAlias
+<i>properties</i>      := 
+</pre>
 
 ### High level constructs (in order of operation precedence)
 - Alternation: _A | B_ will attempt to match expression _A_ and if that fails will attempt to match expression _B_
