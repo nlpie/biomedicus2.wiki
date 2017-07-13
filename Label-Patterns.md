@@ -14,6 +14,6 @@ In a match process the engine will attempt to find a match like in search, retur
 In regular expressions the atomic unit is either a character or a character group. 
 
 ### High level constructs (in order of operation precedence)
-- Alternation: _ A | B _ will attempt to match expression _A_ and if that fails will attempt to match expression _B_
+- Alternation: _A | B_ will attempt to match expression _A_ and if that fails will attempt to match expression _B_
 - Concatenation: _ A B _ will attempt to match expression _A_ and then will attempt to match expression _B_, backtracking and trying different matches of _A_ or _B_ in case of failure.
 - Pinning group: _ [t A] _ or _ [t A & B] _ or _ [t A & B & C] _ etc. Matches the type match _t_ then defines the search region as the bounds of the 
