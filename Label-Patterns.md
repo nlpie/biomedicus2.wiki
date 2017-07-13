@@ -11,9 +11,18 @@ In a match process the engine will attempt to find a match like in search, retur
 
 ## Constructs and elements 
 ### Atomic Unit
-In regular expressions the atomic unit is either a character or a character group. 
+In regular expressions the atomic unit is either a character or a character group. In label patterns the atomic unit is a *Type Match* defined by the following
+
+    _typeMatch_       := variableName:_typeDescription_
+                      := _typeDescription_
+    _typeDescription_ := TypeNameOrAlias{_properties_}
+                      := TypeNameOrAlias
+    
 
 ### High level constructs (in order of operation precedence)
 - Alternation: _A | B_ will attempt to match expression _A_ and if that fails will attempt to match expression _B_
-- Concatenation: _ A B _ will attempt to match expression _A_ and then will attempt to match expression _B_, backtracking and trying different matches of _A_ or _B_ in case of failure.
-- Pinning group: _ [t A] _ or _ [t A & B] _ or _ [t A & B & C] _ etc. Matches the type match _t_ then defines the search region as the bounds of the 
+- Concatenation: _A B_ will attempt to match expression _A_ and then will attempt to match expression _B_, backtracking and trying different matches of _A_ or _B_ in case of failure.
+
+### Groups
+- Pinning group: _[t A]_ or _[t A & B]_ or _[t A & B & C]_ etc. Matches the type match _t_ then *pins* the search region to the bounds of the label matched to _t_ for attempt to match the sub-expression _A_. Has the option of using a *union* defined by the _&_ symbol.
+    - Seeking pinning group: _[?t A]_ A regular pinning group will attempt to match the first instance of 
