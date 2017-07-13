@@ -14,10 +14,11 @@ In a match process the engine will attempt to find a match like in search, retur
 In regular expressions the atomic unit is either a character or a character group. In label patterns the atomic unit is a *Type Match* defined by the following
 <pre>
 <i>typeMatch</i>       := variableName:<i>typeDescription</i>
-                  := <i>typeDescription</i>
+                := <i>typeDescription</i>
 <i>typeDescription</i> := TypeNameOrAlias{<i>properties</i>}
-                  := TypeNameOrAlias
-<i>properties</i>      := 
+                := TypeNameOrAlias
+<i>properties</i>      := propertyName=value,<i>properties</i>
+                := propertyName=value
 </pre>
 
 ### High level constructs (in order of operation precedence)
