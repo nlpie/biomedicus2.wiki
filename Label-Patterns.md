@@ -34,22 +34,30 @@ Definitions
 
 ### High level constructs (in order of operation precedence)
 - Alternation: _A | B_ 
+  
   Will attempt to match expression _A_ and if that fails will attempt to match expression _B_
 - Concatenation: _A B_ 
+  
   Will attempt to match expression _A_ and then will attempt to match expression _B_, backtracking and trying different matches of _A_ or _B_ in case of failure.
 
 ### Groups
 - Pinning group: _[t A]_ or _[t A & B]_ or _[t A & B & C]_ etc. 
+  
   Matches the type match _t_ then *pins* the search region to the bounds of the label matched to _t_ for attempt to match the sub-expression _A_. Has the option of using a *union* defined by the _&_ symbol.
     - Seeking pinning group: _[?t A]_ 
+      
       A regular pinning group will attempt to match the first instance of the specified type, and will fail if it does not. A seeking pinning group will iterate through the labels with the specified type until it reaches a match, or fail if it does not find any within the search region.
     - Covering pinning group: _[!t A]_ 
+
       In this case, the span of the pinning group must match the entire search region of the current context. For example, useful in nested pinning groups when looking for a label that has the same bounds as the label it is nested in.
 - Regular group: _(\<name\> A)_ or _(A)_ 
+
   A group defines a local expression, useful for example doing alternations within a greater expression. Can be named, in which case the Span the group matches against is stored for retrieval after the engine finishes with a match.
     - Positive lookahead group: _(=A)_ 
+
       Like zero-width positive lookahead for regular expressions, matches an expression in the current search region, but does not consume any of the search region.
     - Negative lookahead group: _(!A)_ 
+
       Zero-width, makes sure that the search region does not contain a match for the expression.
 
 ### Repetitions
