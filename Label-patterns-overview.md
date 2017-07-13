@@ -8,7 +8,7 @@
 
 ## Advantages
 - Reduces the amount of work that needs to be coded programmatically, and adds the convenience of a language designed for identifying these patterns in text. 
-- By using previously identified labels, we can greatly reduce the complexity of patterns over using regular expressions, where a regular expression may have to use an alternation of several to dozens of terms, label patterns can use a single previously labeled type.
+- By using previously identified labels, we can greatly reduce the complexity of patterns versus using regular expressions. A regular expression may have to use an alternation of several to dozens of terms, label patterns can use a single previously labeled type.
 - Promotes separation of concerns and having debuggable intermediate labels.
 
 ## Technical details
