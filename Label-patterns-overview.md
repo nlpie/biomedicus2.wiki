@@ -4,4 +4,4 @@
 ## Example use cases
 - Finding measurements using patterns that contain a labeled number and unit of measure.
 - Finding specific phrase constructions for patterns of Part of Speech or Constituency Group labels.
-- Looking for medication amounts by---
+- Looking for medication amounts by--
