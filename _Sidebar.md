@@ -9,7 +9,6 @@
 - [[Standard Types]]
 - [[Logging|Logging]]
 - [[UIMA Descriptors]]
-- [[Versions|versions]]
 
 # Features
 - [[Label Patterns|Label-patterns-overview]]
