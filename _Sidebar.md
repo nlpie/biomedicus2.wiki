@@ -20,6 +20,7 @@
 - [[Vocabulary/Word Indexes|Vocabulary-and-Word-Indexes]]
 - [[Configuration and Settings|Configuration-and-Settings]]
 - [[Labels and Type System|Labels-and-Type-System]]
+- [[Label Patterns|Label-patterns]]
 - [[IntelliJ Setup]]
 - [[Guice tips]]
 - [[Logging|Dev-logging]]
