@@ -1,14 +1,14 @@
 ## How it works
 
-A label pattern is compiled from a string expression into a directed graph (or non-deterministic finite automata) of search operations. As it steps through the graph of search operations, the engine keeps track of two regions. First, there is a **search region**, which is the text that can be potentially consumed to match against the pattern. Second, there is **matched region** which defines the portion of text that has already been matched by the visited nodes of the operations graph. Each search operation in the expression has the potential to expand the matched region. It does standard regular-expression-like backtracking where if an attempted path fails, it will unwind to a previous node and attempt a new path until it finds a match.
+A label pattern is compiled from a string expression into a directed graph (or non-deterministic finite automaton) of search operations. As it steps through the graph of search operations, the engine keeps track of two regions. First, there is a **search region**, which is the text that can be potentially consumed to match against the pattern. Second, there is the **matched region**. The matched region defines the portion of text that has already been matched by the visited nodes of the operations graph. Each search operation in the expression has the potential to expand the matched region. It does standard backingtracking as in regular expressions, where if an attempted path fails, it will unwind to a previous node and attempt a new path until it finds a match.
 
-In a search process it terminates either as a success when it fulfills the pattern, returning the matched region as a hit, or as a failure when the search region has been exhausted without fulfilling the entire pattern. The search process can be continued from the end of the current matched region with the remainder of the search region to find multiple instances of the same construction. After a search, the searcher object makes available any group names or named types for access.
+In a search process it terminates either as a success when it fulfills the pattern, returning the matched region as a hit, or as a failure when the search region has been exhausted without fulfilling the entire pattern. The search process can continue with the rest of the search region to find multiple instances of the same pattern. After a search, the searcher object makes available any group names or named types for access.
 
-In a match process the engine will attempt to find a match like in search, returning as a success if the entire search region is matched, or as a failure if there is not match or only part of the search region is matched.
+In a match process the engine will attempt to find a match as in search, returning as a success if the entire search region is matched, or as a failure if there is not match or only part of the search region is matched.
 
 ## Constructs and elements 
 ### Atomic Unit
-In regular expressions the atomic unit is either a character or a character group, e.g. [A-Zab]. In label patterns the atomic unit is a *Type Match* defined by the following
+In regular expressions the atomic unit is either a character or a character group, e.g., [A-Za-z]. In label patterns the atomic unit is a *Type Match* defined by the following
 <pre>
 <i>typeMatch</i>       := variableName:<i>typeDescription</i>
                 := <i>typeDescription</i>
@@ -26,7 +26,7 @@ Example:
 Definitions
 - variableName: tells the engine to store the value of the label so it can be accessed after completion of the search
 - TypeNameOrAlias: the java qualified type name of the labeled type, also accepts a map of aliases for shortened names
-- accessor=value: a property qualifier, only matches if the result of calling the accessor method provides the defined value. Values can be strings, booleans, or numbers, either floating point or integer.
+- accessor=value: a property qualifier, only matches if the result of calling the accessor method provides the defined value. Values can be strings, booleans, or numbers—either floating point or integer values.
 - accessor=$BackReference: references to a group name or variable named type match previously found by the engine. In this case the accessor method needs to return a span equal to the span of that matched group or variable-named type in order for the type match to succeed.
 
 ### High level constructs (in order of operation precedence)
@@ -35,7 +35,7 @@ Definitions
   Will attempt to match expression _A_ and if that fails will attempt to match expression _B_
 - Concatenation: _A B_ 
   
-  Will attempt to match expression _A_ and then will attempt to match expression _B_, backtracking and trying different matches of _A_ or _B_ in case of failure.
+  Matches _A_ and then continues with _B_.
 
 ### Groups
 - Pinning group: _[t A]_ or _[t A & B]_ or _[t A & B & C]_ etc. 
@@ -52,10 +52,10 @@ Definitions
   A group defines a local expression, useful for example doing alternations within a greater expression. Can be named, in which case the Span the group matches against is stored for retrieval after the engine finishes with a match.
     - Positive lookahead group: _(=A)_ 
 
-      Like zero-width positive lookahead for regular expressions, matches an expression in the current search region, but does not consume any of the search region.
+      Like zero-width positive lookahead for regular expressions—matches an expression in the current search region, but does not consume any of the search region.
     - Negative lookahead group: _(!A)_ 
 
-      Zero-width, makes sure that the search region does not contain a match for the expression.
+      Zero-width—makes sure that the search region does not contain a match for the expression.
 
 ### Repetitions
 Repetitions can follow any group or Type Match.
