@@ -16,14 +16,12 @@
 # Developer
 - [[Building from Source|Building-from-source]]
 - [[Adding a document processor|Adding-a-document-processor]]
-- [[Adding to the type system|Adding-to-the-type-system]]
-- [[Vocabulary/Word Indexes|Vocabulary-and-Word-Indexes]]
-- [[Configuration and Settings|Configuration-and-Settings]]
 - [[Labels and Type System|Labels-and-Type-System]]
-- [[Label Patterns|Label-patterns]]
 - [[IntelliJ Setup]]
-- [[Guice tips]]
+- [[Configuration and Settings|Configuration-and-Settings]]
 - [[Logging|Dev-logging]]
+- [[Vocabulary/Word Indexes|Vocabulary-and-Word-Indexes]]
+- [[Label Patterns|Label-patterns]]
 - [[Versions|Versions]]
 
 ### Training Models
