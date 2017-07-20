@@ -1,33 +1,46 @@
 In order to process documents, we make an implementation of the DocumentProcessor interface.
 ```
-import edu.umn.biomedicus.common.DocumentProcessor;
+import edu.umn.biomedicus.framework.DocumentProcessor;
 
 class DictionaryConceptRecognizer implements DocumentProcessor {
-    private final Document document;
-    @Inject
-    DictionaryConceptRecognizer(Document document) {
-        this.document = document; 
-    }
-
     @Override
-    public void process() throws DocumentProcessingException {
-        for (Sentence sentence : document.getSentences()) {
+    public void process(Document document) throws DocumentProcessingException {
+        for (Sentence sentence : document.getLabelIndex(Sentence.class)) {
 	    // code for finding concepts in sentences …
         }
     }
 
 }
 ```
-Here you can see we have made a class called DictionaryConceptRecognizer which implements the DocumentProcessor interface. The class is annotated with DocumentScoped, this is an annotation for Guice, our dependency injector. Document scoping means that Guice will instantiate this class once per document. The constructor is annotated with Inject, this is the clue for Guice to automatically inject the document argument into this constructor when the class is instantiated.
-
+Here you can see we have made a class called DictionaryConceptRecognizer which implements the DocumentProcessor interface. For each document, this class is instantiated once and the process() method is called to perform processing.
 
 Running our document processor in UIMA
 --------------------------------------
-In order to run our document processor, we create an annotation engine descriptor. There is a template for the annotation engine descriptor located at distribution/src/main/templates/DocumentProcessorAnnotator.xml. Copy this descriptor to distribution/src/main/resources/ae/annotator, the standard place for AE descriptors in BioMedICUS and give it a name describing your document processor. Edit the fields on the descriptor, putting the full class name like edu.umn.biomedicus.processing.DictionaryConceptRecognizer into the documentProcessor configuration parameter setting value. This AE can then be imported into a CPE or loading in the CPM configurator like any other analysis engine.
+In order to run our document processor, we create an annotation engine descriptor. There is a template for the annotation engine descriptor located at biomedicus-distribution/src/main/templates/DocumentProcessorAnnotator.xml. Copy this descriptor to distribution/src/main/resources/ae/annotator, the standard place for AE descriptors in BioMedICUS and give it a name describing your document processor. Edit the fields on the descriptor, putting the full class name like edu.umn.biomedicus.processing.DictionaryConceptRecognizer into the documentProcessor configuration parameter setting value. This AE can then be imported into a CPE or loading in the CPM configurator like any other analysis engine.
 
 Parameterizing the document processor
 =====================================
-In order to add parameters to the document processor, we have two options. First, we can add parameters in the Descriptor above, and retrieve them by injecting the edu.umn.biomedicus.application.ProcessorSettings class. Second, we can add the parameters to the biomedicus configuration and retrieve them by injecting the edu.umn.biomedicus.application.BiomedicusConfiguration class.
+Parameters can be injected into the processor by defining them in the descriptor, or in the config/biomedicusConfiguration.yml file. Settings in the descriptor take precedence over settings defined in biomedicusConfiguration.yml. 
+
+```
+class DictionaryConceptRecognizer implements DocumentProcessor {
+
+    private final String aSetting;
+
+    @Inject
+    DictionaryConceptRecognizer(@ProcessorSetting("concepts.aSetting") String aSetting) {
+      this.aSetting = aSetting;
+    }
+
+    @Override
+    public void process(Document document) throws DocumentProcessingException {
+        for (Sentence sentence : document.getLabelIndex(Sentence.class)) {
+	    // code for finding concepts in sentences …
+        }
+    }
+
+}
+```
 
 Injecting dependencies into DocumentProcessors
 ----------------------------------------------
