@@ -61,7 +61,7 @@ class UmlsConceptDictionary {
     }
 }
 ```
-Here we have created a model class called UmlsConceptDictionary. You can see that it is annotated with the <pre>@Singleton</pre> annotation, meaning that it will be instantiated once per application run and stored for when it is needed. We can then inject that UmlsConceptDictionary back into any DocumentProcessor classes that need it. Guice will recognize that DictionaryConceptRecognizer needs UmlsConceptDictionary and will automatically inject the instance of that class.
+Here we have created a model class called UmlsConceptDictionary. You can see that it is annotated with the @Singleton annotation, meaning that it will be instantiated once per application run and stored for when it is needed. We can then inject that UmlsConceptDictionary back into any DocumentProcessor classes that need it. Guice will recognize that DictionaryConceptRecognizer needs UmlsConceptDictionary and will automatically inject the instance of that class.
 
 ```
 class DictionaryConceptRecognizer implements DocumentProcessor {
