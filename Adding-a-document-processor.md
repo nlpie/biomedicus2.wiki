@@ -5,7 +5,8 @@ import edu.umn.biomedicus.framework.DocumentProcessor;
 class DictionaryConceptRecognizer implements DocumentProcessor {
     @Override
     public void process(Document document) throws DocumentProcessingException {
-        for (Sentence sentence : document.getLabelIndex(Sentence.class)) {
+        TextView systemView = StandardViews.getSystemView(document);
+        for (Label<Sentence> sentence : systemView.getLabelIndex(Sentence.class)) {
 	    // code for finding concepts in sentences …
         }
     }
@@ -34,7 +35,8 @@ class DictionaryConceptRecognizer implements DocumentProcessor {
 
     @Override
     public void process(Document document) throws DocumentProcessingException {
-        for (Sentence sentence : document.getLabelIndex(Sentence.class)) {
+        TextView systemView = StandardViews.getSystemView(document);
+        for (Label<Sentence> sentence : systemView.getLabelIndex(Sentence.class)) {
 	    // code for finding concepts in sentences …
         }
     }
@@ -54,28 +56,28 @@ class UmlsConceptDictionary {
         // code for loading model
     }
 
-    Concept getConceptForSentence(Sentence sentence) {
+    DictionaryConcept getConceptForSentence(Label<Sentence> sentence) {
 	// code for getting concepts
     }
 }
 ```
-Here we have created a model class called UmlsConceptDictionary. You can see that it is annotated with the Singleton annotation, meaning that it will be instantiated once per application run. We can then inject that UmlsConceptDictionary back into our DocumentProcessor. Guice will recognize that DictionaryConceptRecognizer needs UmlsConceptDictionary and will automatically inject the instance of that class.
+Here we have created a model class called UmlsConceptDictionary. You can see that it is annotated with the <pre>@Singleton</pre> annotation, meaning that it will be instantiated once per application run and stored for when it is needed. We can then inject that UmlsConceptDictionary back into any DocumentProcessor classes that need it. Guice will recognize that DictionaryConceptRecognizer needs UmlsConceptDictionary and will automatically inject the instance of that class.
 
 ```
 class DictionaryConceptRecognizer implements DocumentProcessor {
-    private final Document document;
     private final UmlsConceptDictionary umlsConceptDictionary;
+    
     @Inject
-    DictionaryConceptRecognizer(Document document, 
-                                UmlsConceptDictionary umlsConceptDictionary) {
-        this.document = document; 
+    DictionaryConceptRecognizer(UmlsConceptDictionary umlsConceptDictionary) {
         this.umlsConceptDictionary = umlsConceptDictionary;
     }
 
     @Override
-    public void process() throws DocumentProcessingException {
-        for (Sentence sentence : document.getSentences()) {
-            document.createConcept(umlsConceptDictionary.getConceptForSentence(sentence));
+    public void process(Document document) throws DocumentProcessingException {
+        TextView systemView = StandardViews.getSystemView(document);
+        Labeler<DictionaryConcept> conceptLabeler = systemView.getLabeler(DictionaryConcept.class);
+        for (Label<Sentence> sentence : systemView.getLabelIndex(Sentence.class)) {
+            conceptLabeler.value(umlsConceptDictionary.getConceptForSentence(sentence)).label(sentence);
         }
     }
 }
