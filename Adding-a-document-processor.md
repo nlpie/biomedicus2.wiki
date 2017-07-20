@@ -82,3 +82,7 @@ class DictionaryConceptRecognizer implements DocumentProcessor {
     }
 }
 ```
+
+Engineering for parallelism
+---------------------------
+The DocumentProcessor pattern is designed to localize state to the processing of a single document. Because instances of DocumentProcessor are not shared between Document objects that they process, any state stored in the class will not affect the processing of other documents. Do not circumvent this by mutating Singleton resource models or using static fields to store data. If you need to maintain state between documents, look to the edu.umn.biomedicus.framework.Aggregator class.
