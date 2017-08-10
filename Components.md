@@ -1,28 +1,28 @@
-RTF Parsing
+## RTF Parsing ##
 
-Label Patterns
+## Label Patterns ##
 
-Sentence
+## Sentence ##
 
-Tokenization
+## Tokenization ##
 
-NER
+## NER ##
 
-Spelling
+## Spelling ##
 
-##PoS Tagger##
+## PoS Tagger ##
 
-##Term Token Merger##
+## Term Token Merger ##
 
-##Acronyms##
+## Acronyms ##
 
-##Concept Detection##
+## Concept Detection ##
 
-##Parsing##
+## Parsing ##
 
-##Social History##
+## Social History ##
 
-##Negation##
+## Negation ##
 
-##Uncertainty and Temporality##
+## Uncertainty and Temporality ##
 
