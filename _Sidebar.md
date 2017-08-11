@@ -4,6 +4,7 @@
 - [[Headless Installation|Headless Installation]]
 - [[Running BioMedICUS Examples|Running-BioMedICUS]]
 - [[Configuration|Configuration-and-runtime-environment]]
+- [[Component Descriptions|Component-descriptions]]
 - [[Component Status|Component-status]]
 - [[Model Files]]
 - [[Standard Types]]
