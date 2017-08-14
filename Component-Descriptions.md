@@ -1,12 +1,27 @@
 ## RTF Parsing ##
 
 The RTF parser transforms RTF-encoded text to plain text with UIMA CAS annotations supplementing with data about the document's RTF formatting.
-
+<dl>
+  <dt>Status</dt>
+  <dd>Implemented and released</dd>
+  <dt>Descriptor</dt>
+  <dd>desc/cr/RtfCollectionReader.xml <br/>desc/ae/RtfDocumentAggregatePipeline.xml</dd>
+  <dt>CAS Annotations Produced</dt>
+  <dd>edu.umn.biomedicus.type.RowAnnotation<br/>edu.umn.biomedicus.type.CellAnnotation<br/> edu.umn.biomedicus.type.NestedRowAnnotation<br/>edu.umn.biomedicus.type.NestedCellAnnotation<br/> edu.umn.biomedicus.type.ParagraphAnnotation<br/>edu.umn.biomedicus.rtfuima.type.Bold<br/> edu.umn.biomedicus.rtfuima.type.Italic<br/> edu.umn.biomedicus.rtfuima.type.Underline</dd>
+</dl>
 
 
 ## Sentence ##
 
 Delegates to OpenNLP MaxEnt Sentence detector. Allows for rules that conditionally split if OpenNLP misses sentence splits. The sentence component is currently being retrained on better, more representative data. 
+<dl>
+  <dt>Status</dt>
+  <dd>Implemented and released, needs improvement</dd>
+  <dt>Descriptor</dt>
+  <dd></dd>
+  <dt>CAS Annotations Produced</dt>
+  <dd>edu.umn.biomedicus.uima.type1_6.Sentence</dd>
+</dl>
 
 ## Tokenization ##
 
