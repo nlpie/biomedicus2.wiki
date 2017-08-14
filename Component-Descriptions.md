@@ -36,7 +36,7 @@ Tokenizes according to rules used in the Penn Treebank: break on whitespace, bre
   <dt>Enabled by default?</dt>
   <dd>Yes</dd>
   <dt>Implementation location</dt>
-  <dd>In biomedicus-core/src/main/java/edu/umn/biomedicus/tokenization/ PennLikePhraseTokenizer.java and PennLikeTokenizer.java</dt>
+  <dd>PennLikePhraseTokenizer.java and PennLikeTokenizer.java in biomedicus-core/src/main/java/edu/umn/biomedicus/tokenization/</dt>
   <dt>Descriptor</dt>
   <dd>desc/ae/annotator/syntax/PennLikeTokenizer.xml</dd>
   <dt>CAS Annotations Produced</dt>
@@ -97,7 +97,7 @@ The normalizer uses a dictionary lookup mechanism to find SPECIALIST Lexicon nor
   <dt>Enabled by default?</dt>
   <dd>Yes</dd>
   <dt>Implementation location</dt>
-  <dd>Classes in biomedicus-meta/biomedicus/biomedicus-core/src/main/java/edu/umn/biomedicus/normalization</dd>
+  <dd>Classes in biomedicus-core/src/main/java/edu/umn/biomedicus/normalization</dd>
   <dt>Descriptor</dt>
   <dd>desc/ae/annotator/lexical/Normalizer.xml</dd>
   <dt>CAS Annotations Produced</dt>
@@ -158,7 +158,7 @@ Implemented using a "cue words" method where the context around a concept is sea
   <dt>Enabled by default?</dt>
   <dd>Yes</dd>
   <dt>Implementation location</dt>
-  <dd>Classes in biomedicus/biomedicus-core/src/main/java/edu/umn/biomedicus/modification</dd>
+  <dd>Classes in biomedicus-core/src/main/java/edu/umn/biomedicus/modification</dd>
   <dt>Descriptor</dt>
   <dd>desc/ae/annotator/semantics/Modification.xml</dd>
   <dt>CAS Annotations Produced</dt>
