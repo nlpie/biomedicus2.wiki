@@ -1,3 +1,13 @@
+<!---
+##
+**Type:** 
+
+**Description:** 
+
+**Features:**
+- 
+-->
+
 The following are UIMA CAS types that can appear in the output of the BioMedICUS system.
 
 ## Section
@@ -8,10 +18,3 @@ The following are UIMA CAS types that can appear in the output of the BioMedICUS
 **Features:**
 - kind: String - The clinical type of section this is.
 
-##
-**Type:** 
-
-**Description:** 
-
-**Features:**
-- 
