@@ -12,7 +12,9 @@ The default pipeline, in the descriptor file desc/ae/DefaultClinicalDocumentsPip
 - [Concept Detector](#concept-detector)
 - [Modification Detector](#modification-detector-negation-uncertainty-and-temporality)
 
-# Rich Text Format (.rtf) Reader
+# Individual Components
+
+## Rich Text Format (.rtf) Reader
 The RTF reader reads and parses RTF-encoded text to plain text with UIMA CAS annotations supplementing with data about the document's RTF formatting.
 <dl>
   <dt>Status</dt>
@@ -27,7 +29,7 @@ The RTF reader reads and parses RTF-encoded text to plain text with UIMA CAS ann
   <dd>edu.umn.biomedicus.type.RowAnnotation<br/>edu.umn.biomedicus.type.CellAnnotation<br/> edu.umn.biomedicus.type.NestedRowAnnotation<br/>edu.umn.biomedicus.type.NestedCellAnnotation<br/> edu.umn.biomedicus.type.ParagraphAnnotation<br/>edu.umn.biomedicus.rtfuima.type.Bold<br/> edu.umn.biomedicus.rtfuima.type.Italic<br/> edu.umn.biomedicus.rtfuima.type.Underline</dd>
 </dl>
 
-# Sentence Detector
+## Sentence Detector
 Delegates to OpenNLP MaxEnt Sentence detector. Allows for rules that conditionally split if OpenNLP misses sentence splits. The sentence component is currently being retrained on better, more representative data. 
 <dl>
   <dt>Status</dt>
@@ -42,7 +44,7 @@ Delegates to OpenNLP MaxEnt Sentence detector. Allows for rules that conditional
   <dd>edu.umn.biomedicus.uima.type1_6.Sentence</dd>
 </dl>
 
-# Section Detector
+## Section Detector
 Detects sections using a simple regular expression rule-based model.
 <dl>
   <dt>Status</dt>
@@ -57,7 +59,7 @@ Detects sections using a simple regular expression rule-based model.
   <dd>edu.umn.biomedicus.uima.type1_6.Section<br/>edu.umn.biomedicus.uima.type1_6.SectionTitle<br/>edu.umn.biomedicus.uima.type1_6.SectionContent</dd>
 </dl>
 
-# Penn-like Tokenizer
+## Penn-like Tokenizer
 Tokenizes according to rules used in the Penn Treebank: break on whitespace, break on all punctuation except periods, and break on the last period of a sentence. Requires sentences to be tagged to work properly.
 <dl>
   <dt>Status</dt>
@@ -72,7 +74,7 @@ Tokenizes according to rules used in the Penn Treebank: break on whitespace, bre
   <dd>edu.umn.biomedicus.uima.type1_6.ParseToken</dd>
 </dl>
 
-# Number Recognizer
+## Number Recognizer
 The number recognizer normalizes both decimal numerals and English numerals into a structured decimal value.
 <dl>
   <dt>Status</dt>
@@ -87,7 +89,7 @@ The number recognizer normalizes both decimal numerals and English numerals into
   <dd>edu.umn.biomedicus.uima.type1_8.Number</dd>
 </dl>
 
-# Spell Checker
+## Spell Checker
 The spelling component consists of three modules: misspelling detection, language modeling, and spell correction.
 <dl>
   <dt>Status</dt>
@@ -103,7 +105,7 @@ desc/ae/annotator/lexical/MisspellingCorrector.xml</dd>
   <dd>edu.umn.biomedicus.uima.type1_6.Misspelling<br/>edu.umn.biomedicus.uima.type1_6.SpellCorrection</dd>
 </dl>
 
-# Part of Speech Tagger
+## Part of Speech Tagger
 The part of speech (PoS) tagger identifies parts of speech using a Hidden Markov Model approach augmented by an unknown words model. It is based on the [TnT Part of Speech Tagger](http://www.coli.uni-saarland.de/~thorsten/tnt/).
 <dl>
   <dt>Status</dt>
@@ -118,7 +120,7 @@ The part of speech (PoS) tagger identifies parts of speech using a Hidden Markov
   <dd>edu.umn.biomedicus.uima.type1_6.PartOfSpeechTag</dd>
 </dl>
 
-# Normalizer
+## Normalizer
 The normalizer uses a dictionary lookup mechanism to find SPECIALIST Lexicon normalized forms for word and part of speech pairs in the document, if it can't find the specialist normal form it will use the word itself reduced to all lowercase.
 <dl>
   <dt>Status</dt>
@@ -133,7 +135,7 @@ The normalizer uses a dictionary lookup mechanism to find SPECIALIST Lexicon nor
   <dd>edu.umn.biomedicus.uima.type1_7.NormForm</dd>
 </dl>
 
-# Term Token Merger
+## Term Token Merger
 Creates "term tokens" by merging tokens separated only be the characters - / \\ ' _
 <dl>
   <dt>Status</dt>
@@ -148,7 +150,7 @@ Creates "term tokens" by merging tokens separated only be the characters - / \\ 
   <dd>edu.umn.biomedicus.uima.type1_6.TermToken</dd>
 </dl>
 
-# Acronym Detector
+## Acronym Detector
 The acronym model detects acronyms and abbreviations using string match to acronyms and orthographic characteristics for unknown acronyms. Context-based disambiguation for acronyms with multiple possible expansions ("senses"). The acronym module is finished and running as part of the default pipeline, and has been evaluated for publication.
 <dl>
   <dt>Status</dt>
@@ -163,7 +165,7 @@ The acronym model detects acronyms and abbreviations using string match to acron
   <dd>edu.umn.biomedicus.uima.type1_6.Acronym</dd>
 </dl>
 
-# Concept Detector
+## Concept Detector
 Concept detection uses dictionary lookup matching phrases, token bag-of-words, and normalized token bag-of-words from sliding windows of text to concepts in the UMLS Metathesaurus.
 <dl>
   <dt>Status</dt>
@@ -190,11 +192,11 @@ Implemented using a "cue words" method where the context around a concept is sea
   <dt>Descriptor</dt>
   <dd>desc/ae/annotator/semantics/Modification.xml</dd>
   <dt>CAS Annotations Produced</dt>
-  <dd>edu.umn.biomedicus.uima.type1_6.Negated<br/>edu.umn.biomedicus.uima.type1_6.Historical<br/>edu.umn.biomedicus.uima.type1_6.Probable</dd>
+  <dd>edu.umn.biomedicus.uima.type1_6.ModificationCue <br/>edu.umn.biomedicus.uima.type1_6.Negated <br/>edu.umn.biomedicus.uima.type1_6.Historical <br/>edu.umn.biomedicus.uima.type1_6.Probable</dd>
 </dl>
 
-# Constituency Parser
-## Stanford Shift-Reduce Parser
+## Constituency Parser
+### Stanford Shift-Reduce Parser
 Uses the Stanford Shift-Reduce parser: https://nlp.stanford.edu/software/srparser.shtml to attach constituency parses to sentences. This is only available as part of the [BioMedICUS GPL Additions](https://github.com/nlpie/biomedicus-gpl).
 <dl>
   <dt>Status</dt>
@@ -209,15 +211,15 @@ Uses the Stanford Shift-Reduce parser: https://nlp.stanford.edu/software/srparse
   <dd>edu.umn.biomedicus.uima.type1_6.ConstituencyParse</dd>
 </dl>
 
-# Dependency Parser
-## Stanford
+## Dependency Parser
+### Stanford
 Uses the Stanford Neural Network transition dependency parser: https://nlp.stanford.edu/software/nndep.shtml to attach depenency parses to sentences. This is only available as part of the [BioMedICUS GPL Additions](https://github.com/nlpie/biomedicus-gpl).
 <dl>
   <dt>Status</dt>
   <dd>Design phase</dd>
 </dl>
 
-## Google Syntaxnet
+### Google Syntaxnet
 Uses the Google Syntaxnet [Parsey McParseface](https://github.com/tensorflow/models/tree/master/syntaxnet) model to parse dependency trees and attach to their sentences. Requires a separate installation of Syntaxnet and configuration.
 <dl>
   <dt>Status</dt>
@@ -233,7 +235,7 @@ Uses the Google Syntaxnet [Parsey McParseface](https://github.com/tensorflow/mod
 </dl>
 
 
-# Social History
+## Social History
 The social history component uses a three stage pipeline to extract social history information: identify, parse, and use parse data to detect whether candidates are social history-related. This is implemented, but has not yet been evaluated.
 <dl>
   <dt>Status</dt>
@@ -246,3 +248,27 @@ The social history component uses a three stage pipeline to extract social histo
   <dd>edu.umn.biomedicus.uima.type1_6.SocialHistoryCandidate<br/>edu.umn.biomedicus.uima.type1_6.SubstanceUsageElement</dd>
 </dl>
 
+# Component Status Summary
+
+| Component                          | Status      | Default pipeline
+| ------------------------------------------ | ----------- | ------------------
+| [Rich Text Format (.rtf) Reader](#rich-text-format-rtf-reader)                         | production  | N/A
+| [Sentence Detector](#sentence-detector)                     | production  | yes
+| [Section Detector](#section-detector)                           | development | yes
+| [Penn-like Tokenizer](#penn-like-tokenizer)                       | production  | yes
+| [Number Recognizer](#number-recognizer) | development | yes
+| [Spell Checker](#spell-checker)                   | design      | N/A
+| [Part of Speech Tagger](#part-of-speech-tagger)             | production  | yes
+| [Normalizer](#normalizer)                      | production  | yes
+| [Term Token Merger](#term-token-merger) | production | yes
+| [Acronym Detector](#acronym-detector)                  | production  | yes
+| [Concept Detector](#concept-detector)                  | production  | yes
+| Constituency Parsing - Stanford    | production  | no (requires GPL)
+| Constituency Parsing - OpenNLP     | design      | no
+| Dependency Parsing - Stanford      | production  | no (requires GPL)
+| Dependency Parsing - Google        | production  | no
+| Misspelling Detection              | design      | N/A
+
+| Concept disambiguation             | design      | N/A
+| Modification                       | production  | yes
+| Social/Family History              | testing     | no (requires parser)
