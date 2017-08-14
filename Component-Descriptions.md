@@ -1,10 +1,11 @@
 ## RTF Parsing ##
 
 The RTF parser transforms RTF-encoded text to plain text with UIMA CAS annotations supplementing with data about the document's RTF formatting.
-
-| Status | Implemented and released
-| Descriptor | desc/cr/RtfCollectionReader.xml desc/ae/RtfDocumentAggregatePipeline.xml
-| Annotations Produced | edu.umn.biomedicus.type.RowAnnotation edu.umn.biomedicus.type.CellAnnotation edu.umn.biomedicus.type.NestedRowAnnotation edu.umn.biomedicus.type.NestedCellAnnotation edu.umn.biomedicus.type.ParagraphAnnotation edu.umn.biomedicus.rtfuima.type.Bold edu.umn.biomedicus.rtfuima.type.Italic edu.umn.biomedicus.rtfuima.type.Underline
+|||
+|-|-|
+| Status | Implemented and released |
+| Descriptor | desc/cr/RtfCollectionReader.xml desc/ae/RtfDocumentAggregatePipeline.xml |
+| Annotations Produced | edu.umn.biomedicus.type.RowAnnotation edu.umn.biomedicus.type.CellAnnotation edu.umn.biomedicus.type.NestedRowAnnotation edu.umn.biomedicus.type.NestedCellAnnotation edu.umn.biomedicus.type.ParagraphAnnotation edu.umn.biomedicus.rtfuima.type.Bold edu.umn.biomedicus.rtfuima.type.Italic edu.umn.biomedicus.rtfuima.type.Underline |
 
 ## Sentence ##
 
