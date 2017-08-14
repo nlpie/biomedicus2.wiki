@@ -1,16 +1,16 @@
 # Default pipeline
 
 The default pipeline, in the descriptor file desc/ae/DefaultClinicalDocumentsPipeline.xml, consists of the following:
-- [Sentence Detector](#Sentence-Detector)
-- [Section Detector](#Section-Detector)
-- [Penn-like Tokenizer](#Penn-like-Tokenizer)
-- [Number Recognizer](#Number-Recognizer)
-- [Part of Speech Tagger](#Part-of-Speech-Tagger)
-- [Normalizer](#Normalizer)
-- [Term Token Merger](#Term-Token-Merger)
-- [Acronym Detector](#Acronym-Detector)
-- [Concept Detector](#Concept-Detector)
-- [Modification Detector](#Modification-Detector:-Negation,-Uncertainty,-and-Temporality)
+- [Sentence Detector](#sentence-detector)
+- [Section Detector](#section-detector)
+- [Penn-like Tokenizer](#penn-like-tokenizer)
+- [Number Recognizer](#number-recognizer)
+- [Part of Speech Tagger](#part-of-speech-tagger)
+- [Normalizer](#normalizer)
+- [Term Token Merger](#term-token-merger)
+- [Acronym Detector](#acronym-detector)
+- [Concept Detector](#concept-detector)
+- [Modification Detector](#modification-detector:-negation,-uncertainty,-and-temporality)
 
 # Rich Text Format (.rtf) Reader
 The RTF reader reads and parses RTF-encoded text to plain text with UIMA CAS annotations supplementing with data about the document's RTF formatting.
