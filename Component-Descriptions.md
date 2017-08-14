@@ -1,6 +1,6 @@
-## Rich Text Format (.rtf) Parser ##
+## Rich Text Format (.rtf) Reader ##
 
-The RTF parser transforms RTF-encoded text to plain text with UIMA CAS annotations supplementing with data about the document's RTF formatting.
+The RTF reader reads and parses RTF-encoded text to plain text with UIMA CAS annotations supplementing with data about the document's RTF formatting.
 <dl>
   <dt>Status</dt>
   <dd>Implemented and released</dd>
