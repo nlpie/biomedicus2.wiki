@@ -4,7 +4,7 @@
 - [[Headless Installation|Headless Installation]]
 - [[Running BioMedICUS Examples|Running-BioMedICUS]]
 - [[Configuration|Configuration-and-runtime-environment]]
-- [[Components|Components]]
+- [[Pipeline Components|Pipeline-components]]
 - [[Model Files]]
 - [[Standard Types]]
 - [[Logging|Logging]]
