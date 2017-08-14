@@ -1,6 +1,6 @@
 ## Section
-Type: edu.umn.biomedicus.uima.type1_6.Section
-Description: A document section.
-Features:
+*Type:* edu.umn.biomedicus.uima.type1_6.Section
+*Description:* A document section.
+*Features:*
 - kind: String - The clinical type of section this is.
 
