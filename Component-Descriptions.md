@@ -41,7 +41,7 @@ Tokenizes according to rules used in the Penn Treebank: break on whitespace, bre
 </dl>
 
 ## Number Detector ##
-The number detector is responsible for normalizing both decimal numerals and English numerals into a structured decimal value.
+The number detector normalizes both decimal numerals and English numerals into a structured decimal value.
 <dl>
   <dt>Status</dt>
   <dd>Testing, next release</dd>
