@@ -1,10 +1,10 @@
 ## RTF Parsing ##
 
-The RTF parser transforms RTF-encoded text to plain text with UIMA CAS annotations supplementing with data about the document's RTF formatting. RTF parsing is implemented and in production.
+The RTF parser transforms RTF-encoded text to plain text with UIMA CAS annotations supplementing with data about the document's RTF formatting.
 
-## Label Patterns ##
-
-Coming soon.
+| Status | Implemented and released
+| Descriptor | desc/cr/RtfCollectionReader.xml desc/ae/RtfDocumentAggregatePipeline.xml
+| Annotations Produced | edu.umn.biomedicus.type.RowAnnotation edu.umn.biomedicus.type.CellAnnotation edu.umn.biomedicus.type.NestedRowAnnotation edu.umn.biomedicus.type.NestedCellAnnotation edu.umn.biomedicus.type.ParagraphAnnotation edu.umn.biomedicus.rtfuima.type.Bold edu.umn.biomedicus.rtfuima.type.Italic edu.umn.biomedicus.rtfuima.type.Underline
 
 ## Sentence ##
 
@@ -13,10 +13,6 @@ Delegates to OpenNLP MaxEnt Sentence detector. Allows for rules that conditional
 ## Tokenization ##
 
 The tokenizer is a Penn-like tokenization that uses rule based methods to: break on whitespace, break on all punctuation except periods, and break on the last period of a sentence. This component is complete and used in production.
-
-## NER ##
-
-Coming soon.
 
 ## Spelling ##
 
@@ -50,7 +46,7 @@ The social history component uses a three stage pipeline to extract social histo
 
 Coming soon.
 
-## Uncertainty and Temporality ##
+## Uncertainty ##
 
 Coming soon.
 
