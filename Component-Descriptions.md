@@ -41,11 +41,33 @@ Tokenizes according to rules used in the Penn Treebank: break on whitespace, bre
 </dl>
 
 ## Number Detector ##
-The number detector is responsible for 
+The number detector is responsible for normalizing both decimal numerals and English numerals into a structured decimal value.
+<dl>
+  <dt>Status</dt>
+  <dd>Testing, next release</dd>
+  <dt>Enabled by default?</dt>
+  <dd>Yes</dd>
+  <dt>Descriptor</dt>
+  <dd>desc/ae/annotator/lexical/NumberRecognizer.xml</dd>
+  <dt>CAS Annotations Produced</dt>
+  <dd>edu.umn.biomedicus.uima.type1_8.Number</dd>
+</dl>
 
 ## Spell Checker ##
 
-The spelling component consists of three modules: misspelling detection, language modeling, and spell correction. The spelling component is in development.
+The spelling component consists of three modules: misspelling detection, language modeling, and spell correction.
+<dl>
+  <dt>Status</dt>
+  <dd>Development</dd>
+  <dt>Enabled by default?</dt>
+  <dd>No</dd>
+  <dt>Descriptor</dt>
+  <dd>desc/ae/annotator/lexical/MisspellingDetector.xml
+desc/ae/annotator/lexical/MisspellingCorrector.xml</dd>
+  <dt>CAS Annotations Produced</dt>
+  <dd>edu.umn.biomedicus.uima.type1_6.Misspelling
+edu.umn.biomedicus.uima.type1_6.SpellCorrection</dd>
+</dl>
 
 ## PoS Tagger ##
 
