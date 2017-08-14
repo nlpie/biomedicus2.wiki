@@ -1,4 +1,4 @@
-## RTF Parser ##
+## Rich Text Format (.rtf) Parser ##
 
 The RTF parser transforms RTF-encoded text to plain text with UIMA CAS annotations supplementing with data about the document's RTF formatting.
 <dl>
@@ -69,7 +69,7 @@ desc/ae/annotator/lexical/MisspellingCorrector.xml</dd>
 edu.umn.biomedicus.uima.type1_6.SpellCorrection</dd>
 </dl>
 
-## PoS Tagger ##
+## Part of Speech Tagger ##
 
 The part of speech (PoS) tagger identifies probabilities of the current word using the PoS from the previous two words and the following word. Part of speech is developed and released, with evaluation for publication.
 
