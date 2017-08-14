@@ -250,25 +250,21 @@ The social history component uses a three stage pipeline to extract social histo
 
 # Component Status Summary
 
-| Component                          | Status      | Default pipeline
-| ------------------------------------------ | ----------- | ------------------
-| [Rich Text Format (.rtf) Reader](#rich-text-format-rtf-reader)                         | production  | N/A
-| [Sentence Detector](#sentence-detector)                     | production  | yes
-| [Section Detector](#section-detector)                           | development | yes
-| [Penn-like Tokenizer](#penn-like-tokenizer)                       | production  | yes
-| [Number Recognizer](#number-recognizer) | development | yes
-| [Spell Checker](#spell-checker)                   | design      | N/A
-| [Part of Speech Tagger](#part-of-speech-tagger)             | production  | yes
-| [Normalizer](#normalizer)                      | production  | yes
-| [Term Token Merger](#term-token-merger) | production | yes
-| [Acronym Detector](#acronym-detector)                  | production  | yes
-| [Concept Detector](#concept-detector)                  | production  | yes
-| Constituency Parsing - Stanford    | production  | no (requires GPL)
-| Constituency Parsing - OpenNLP     | design      | no
-| Dependency Parsing - Stanford      | production  | no (requires GPL)
-| Dependency Parsing - Google        | production  | no
-| Misspelling Detection              | design      | N/A
-
-| Concept disambiguation             | design      | N/A
-| Modification                       | production  | yes
-| Social/Family History              | testing     | no (requires parser)
+| Component                                                                            | Status      | Default pipeline
+| ------------------------------------------------------------------------------------ | ----------- | ------------------
+| [Rich Text Format (.rtf) Reader](#rich-text-format-rtf-reader)                       | production  | N/A
+| [Sentence Detector](#sentence-detector)                                              | production  | yes
+| [Section Detector](#section-detector)                                                | development | yes
+| [Penn-like Tokenizer](#penn-like-tokenizer)                                          | production  | yes
+| [Number Recognizer](#number-recognizer)                                              | development | yes
+| [Spell Checker](#spell-checker)                                                      | design      | N/A
+| [Part of Speech Tagger](#part-of-speech-tagger)                                      | production  | yes
+| [Normalizer](#normalizer)                                                            | production  | yes
+| [Term Token Merger](#term-token-merger)                                              | production  | yes
+| [Acronym Detector](#acronym-detector)                                                | production  | yes
+| [Concept Detector](#concept-detector)                                                | production  | yes
+| [Modification Detector](#modification-detector-negation-uncertainty-and-temporality) | production  | yes
+| [Constituency Parsing - Stanford](#stanford-shift-reduce-parser)                     | production  | no (requires GPL)
+| [Dependency Parsing - Stanford](#stanford)                                           | production  | no (requires GPL)
+| [Dependency Parsing - Google](#google-syntaxnet)                                     | production  | no
+| [Social History](#social-history)                                                    | testing     | no (requires parser)
