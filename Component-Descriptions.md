@@ -10,7 +10,7 @@ The default pipeline, in the descriptor file desc/ae/DefaultClinicalDocumentsPip
 - [Term Token Merger](#term-token-merger)
 - [Acronym Detector](#acronym-detector)
 - [Concept Detector](#concept-detector)
-- [Modification Detector](#modification-detector:-negation,-uncertainty,-and-temporality)
+- [Modification Detector](#modification-detector-negation-uncertainty-and-temporality)
 
 # Rich Text Format (.rtf) Reader
 The RTF reader reads and parses RTF-encoded text to plain text with UIMA CAS annotations supplementing with data about the document's RTF formatting.
