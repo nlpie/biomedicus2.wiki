@@ -18,7 +18,7 @@ Delegates to OpenNLP MaxEnt Sentence detector. Allows for rules that conditional
   <dt>Status</dt>
   <dd>Implemented and released, needs improvement</dd>
   <dt>Descriptor</dt>
-  <dd></dd>
+  <dd>desc/ae/annotator/syntax/SentenceDetector.xml</dd>
   <dt>CAS Annotations Produced</dt>
   <dd>edu.umn.biomedicus.uima.type1_6.Sentence</dd>
 </dl>
