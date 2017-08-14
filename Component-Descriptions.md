@@ -1,9 +1,11 @@
-## RTF Parsing ##
+## RTF Parser ##
 
 The RTF parser transforms RTF-encoded text to plain text with UIMA CAS annotations supplementing with data about the document's RTF formatting.
 <dl>
   <dt>Status</dt>
   <dd>Implemented and released</dd>
+  <dt>Enabled by default?</dt>
+  <dd>No</dd>
   <dt>Descriptor</dt>
   <dd>desc/cr/RtfCollectionReader.xml <br/>desc/ae/RtfDocumentAggregatePipeline.xml</dd>
   <dt>CAS Annotations Produced</dt>
@@ -11,23 +13,37 @@ The RTF parser transforms RTF-encoded text to plain text with UIMA CAS annotatio
 </dl>
 
 
-## Sentence ##
+## Sentence Detector ##
 
 Delegates to OpenNLP MaxEnt Sentence detector. Allows for rules that conditionally split if OpenNLP misses sentence splits. The sentence component is currently being retrained on better, more representative data. 
 <dl>
   <dt>Status</dt>
   <dd>Implemented and released, needs improvement</dd>
+  <dt>Enabled by default?</dt>
+  <dd>Yes</dd>
   <dt>Descriptor</dt>
   <dd>desc/ae/annotator/syntax/SentenceDetector.xml</dd>
-  <dt>CAS Annotations Produced</dt>
+  <dt>CAS annotations produced</dt>
   <dd>edu.umn.biomedicus.uima.type1_6.Sentence</dd>
 </dl>
 
-## Tokenization ##
+## Penn-like Tokenizer ##
+Tokenizes according to rules used in the Penn Treebank: break on whitespace, break on all punctuation except periods, and break on the last period of a sentence. Requires sentences to be tagged to work properly.
+<dl>
+  <dt>Status</dt>
+  <dd>Implemented and released</dd>
+  <dt>Enabled by default?</dt>
+  <dd>Yes</dd>
+  <dt>Descriptor</dt>
+  <dd>desc/ae/annotator/syntax/PennLikeTokenizer.xml</dd>
+  <dt>CAS Annotations Produced</dt>
+  <dd>edu.umn.biomedicus.uima.type1_6.ParseToken</dd>
+</dl>
 
-The tokenizer is a Penn-like tokenization that uses rule based methods to: break on whitespace, break on all punctuation except periods, and break on the last period of a sentence. This component is complete and used in production.
+## Number Detector ##
+The number detector is responsible for 
 
-## Spelling ##
+## Spell Checker ##
 
 The spelling component consists of three modules: misspelling detection, language modeling, and spell correction. The spelling component is in development.
 
@@ -39,17 +55,21 @@ The part of speech (PoS) tagger identifies probabilities of the current word usi
 
 The term token merger has dependencies on token and part of speech, and is implemented as two separate processors: the term token merger and the normalizer. The term token merger is implemented as a rule based processor, while the normalizer uses token and part of speech to look up the normalized dictionary form. This is in development.
 
-## Acronyms ##
+## Acronym Detector ##
 
 The acronym model detects acronyms and abbreviations using string match to acronyms and orthographic characteristics for unknown acronyms. Context-based disambiguation for acronyms with multiple possible expansions ("senses"). The acronym module is finished and running as part of the default pipeline, and has been evaluated for publication.
 
-## Concept Detection ##
+## Concept Detector ##
 
 Concept detection uses dictionary lookup using phrases, token vectors, and normalized token vectors. This is currently finished and running.
 
-## Parsing ##
+## Constituency Parser ##
 
 Parsing is provided by a number of third party options, offering two kinds of parsing: Dependency parsing (provided by Google, via the SyntaxNet dependency parser, and Stanford, via their Shift-Reduce dependency parser. This is implemented but not part of the default pipeline.
+
+## Dependency Parser ##
+
+
 
 ## Social History ##
 
