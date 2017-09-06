@@ -12,7 +12,7 @@ In regular expressions the atomic unit is either a character or a character grou
 <pre>
 <i>typeMatch</i>       := variableName:<i>typeDescription</i>
                 := <i>typeDescription</i>
-<i>typeDescription</i> := TypeNameOrAlias{<i>properties</i>}
+<i>typeDescription</i> := TypeNameOrAlias#<i>properties</i>#
                 := TypeNameOrAlias
 <i>properties</i>      := accessor=value,<i>properties</i>
                 := accessor=value
@@ -47,7 +47,7 @@ Definitions
     - Covering pinning group: _[!t A]_ 
 
       In this case, the span of the pinning group must match the entire search region of the current context. For example, useful in nested pinning groups when looking for a label that has the same bounds as the label it is nested in.
-- Regular group: _(\<name\> A)_ or _(A)_ 
+- Regular group: _(?\<name\> A)_ or _(A)_ 
 
   A group defines a local expression, useful for example doing alternations within a greater expression. Can be named, in which case the Span the group matches against is stored for retrieval after the engine finishes with a match.
     - Positive lookahead group: _(=A)_ 
