@@ -12,7 +12,7 @@ In regular expressions the atomic unit is either a character or a character grou
 <pre>
 <i>typeMatch</i>       := variableName:<i>typeDescription</i>
                 := <i>typeDescription</i>
-<i>typeDescription</i> := TypeNameOrAlias\<<i>properties</i>\>
+<i>typeDescription</i> := TypeNameOrAlias<<i>properties</i>>
                 := TypeNameOrAlias
                 := EnumType=ENUM_NAME
 <i>properties</i>      := accessor=value,<i>properties</i>
