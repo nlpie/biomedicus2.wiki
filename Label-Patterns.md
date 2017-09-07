@@ -22,7 +22,7 @@ In regular expressions the atomic unit is either a character or a character grou
 
 Example:
 
-    term:DictionaryTerm\<tui="T034"\>
+    term:DictionaryTerm<tui="T034">
 
 Definitions
 - variableName: tells the engine to store the value of the label so it can be accessed after completion of the search
