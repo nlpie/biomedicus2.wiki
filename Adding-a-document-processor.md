@@ -13,7 +13,7 @@ class DictionaryConceptRecognizer implements DocumentProcessor {
 
 }
 ```
-Here you can see we have made a class called DictionaryConceptRecognizer which implements the DocumentProcessor interface. For each document, this class is instantiated once and the process() method is called to perform processing.
+Here you can see we have made a class called DictionaryConceptRecognizer which implements the DocumentProcessor interface. For each document, this class is instantiated once and the ```process(Document document)``` method is called to perform processing.
 
 Running our document processor in UIMA
 --------------------------------------
@@ -25,11 +25,11 @@ Copy this descriptor to
 
     distribution/src/main/resources/ae/annotator
 
-This is the standard place for AE descriptors in BioMedICUS and give it a name describing your document processor. Edit the fields on the descriptor, putting the full class name like edu.umn.biomedicus.processing.DictionaryConceptRecognizer into the documentProcessor configuration parameter setting value. This AE can then be imported into a CPE or loading in the CPM configurator like any other analysis engine.
+This is the standard place for AE descriptors in BioMedICUS and give it a name describing your document processor. Edit the fields on the descriptor, putting the full class name like ```edu.umn.biomedicus.processing.DictionaryConceptRecognizer``` into the documentProcessor configuration parameter setting value. This AE can then be imported into a CPE or loading in the CPM configurator like any other analysis engine.
 
 Parameterizing the document processor
 =====================================
-Parameters can be injected into the processor by defining them in the descriptor, or in the config/biomedicusConfiguration.yml file. Settings in the descriptor take precedence over settings defined in biomedicusConfiguration.yml. 
+Parameters can be injected into the processor by defining them in the descriptor, or in the ```config/biomedicusConfiguration.yml``` file. Settings in the descriptor take precedence over settings defined in biomedicusConfiguration.yml. 
 
 ```java
 class DictionaryConceptRecognizer implements DocumentProcessor {
