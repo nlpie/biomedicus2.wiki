@@ -1,5 +1,5 @@
 In order to process documents, we make an implementation of the DocumentProcessor interface.
-```
+```java
 import edu.umn.biomedicus.framework.DocumentProcessor;
 
 class DictionaryConceptRecognizer implements DocumentProcessor {
@@ -17,13 +17,21 @@ Here you can see we have made a class called DictionaryConceptRecognizer which i
 
 Running our document processor in UIMA
 --------------------------------------
-In order to run our document processor, we create an annotation engine descriptor. There is a template for the annotation engine descriptor located at biomedicus-distribution/src/main/templates/DocumentProcessorAnnotator.xml. Copy this descriptor to distribution/src/main/resources/ae/annotator, the standard place for AE descriptors in BioMedICUS and give it a name describing your document processor. Edit the fields on the descriptor, putting the full class name like edu.umn.biomedicus.processing.DictionaryConceptRecognizer into the documentProcessor configuration parameter setting value. This AE can then be imported into a CPE or loading in the CPM configurator like any other analysis engine.
+In order to run our document processor, we create an annotation engine descriptor. There is a template for the annotation engine descriptor located at 
+
+    biomedicus-distribution/src/main/templates/DocumentProcessorAnnotator.xml. 
+
+Copy this descriptor to 
+
+    distribution/src/main/resources/ae/annotator
+
+This is the standard place for AE descriptors in BioMedICUS and give it a name describing your document processor. Edit the fields on the descriptor, putting the full class name like edu.umn.biomedicus.processing.DictionaryConceptRecognizer into the documentProcessor configuration parameter setting value. This AE can then be imported into a CPE or loading in the CPM configurator like any other analysis engine.
 
 Parameterizing the document processor
 =====================================
 Parameters can be injected into the processor by defining them in the descriptor, or in the config/biomedicusConfiguration.yml file. Settings in the descriptor take precedence over settings defined in biomedicusConfiguration.yml. 
 
-```
+```java
 class DictionaryConceptRecognizer implements DocumentProcessor {
 
     private final String aSetting;
@@ -47,7 +55,7 @@ class DictionaryConceptRecognizer implements DocumentProcessor {
 Injecting dependencies into DocumentProcessors
 ----------------------------------------------
 Because document processors are instantiated once per document, it may be necessary to load large models only once per application.
-```
+```java
 @Singleton
 class UmlsConceptDictionary {
 
@@ -63,7 +71,7 @@ class UmlsConceptDictionary {
 ```
 Here we have created a model class called UmlsConceptDictionary. You can see that it is annotated with the @Singleton annotation, meaning that it will be instantiated once per application run and stored for when it is needed. We can then inject that UmlsConceptDictionary back into any DocumentProcessor classes that need it. Guice will recognize that DictionaryConceptRecognizer needs UmlsConceptDictionary and will automatically inject the instance of that class.
 
-```
+```java
 class DictionaryConceptRecognizer implements DocumentProcessor {
     private final UmlsConceptDictionary umlsConceptDictionary;
     
@@ -85,4 +93,4 @@ class DictionaryConceptRecognizer implements DocumentProcessor {
 
 Engineering for parallelism
 ---------------------------
-The DocumentProcessor pattern is designed to localize state to the processing of a single document. Because instances of DocumentProcessor are not shared between Document objects that they process, any state stored in the class will not affect the processing of other documents. Do not circumvent this by mutating Singleton resource models or using static fields to store data. If you need to maintain state between documents, look to the edu.umn.biomedicus.framework.Aggregator class.
+The DocumentProcessor pattern is designed to localize state to the processing of a single document. One DocumentProcessor object is created for each Document object and the ```process(Document document)``` method is only called once on each instance. If you need to maintain state between documents, look to the edu.umn.biomedicus.framework.Aggregator class.
