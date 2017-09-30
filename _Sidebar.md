@@ -30,8 +30,5 @@
 - [[Training sentence segmenter|Training-sentence-segmenter]]
 - [[Building normalization map|Building-normalization-map]]
 
-# Readers
-- [[MiPACQ Parse and Source Reader|Mipacq-parse-source]]
-
 # Other
 - [[Contact]]
