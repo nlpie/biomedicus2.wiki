@@ -17,6 +17,7 @@
 - [[Building from Source|Building-from-source]]
 - [[Adding a document processor|Adding-a-document-processor]]
 - [[Labels and Type System|Labels-and-Type-System]]
+- [[Adding a type|Adding-a-type]]
 - [[IntelliJ Setup]]
 - [[Configuration and Settings|Configuration-and-Settings]]
 - [[Logging|Dev-logging]]
