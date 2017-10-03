@@ -9,7 +9,7 @@ BioMedICUS uses a set of term indexes to map words, norms, and terms to integer 
 
 To build the vocabulary, we use the class edu.umn.biomedicus.vocabulary.VocabularyBuilder as shown in the following command:
 
-    java edu.umn.biomedicus.vocabulary.VocabularyBuilder -s [/path-to-SPECIALIST/LEX] \
+    java edu.umn.biomedicus.vocabulary.VocabularyInitializer -s [/path-to-SPECIALIST/LEX] \
     -u [/path-to-UMLS/2016AA/META] [output file]
 
 The options are as follows
@@ -17,4 +17,9 @@ The options are as follows
 - -s the path to the SPECIALIST LEXICON installation
 - -u the path to the UMLS Metathesaurus installation
 
-The sole argument is the path to the output file.
+### Dependencies
+
+The following models use term indexes internal and need to be rebuilt after updating the vocabulary:
+
+- [[Normalizer|Building-normalization-map]]
+- [[Concepts|Building-concepts-dictionary]]
