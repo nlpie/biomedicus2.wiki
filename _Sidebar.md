@@ -29,7 +29,8 @@
 - [[Building vocabulary|Building-vocabulary]]
 - [[Training acronym annotator|Training-acronym-annotator]]
 - [[Training sentence segmenter|Training-sentence-segmenter]]
-- [[Building normalization map|Building-normalization-map]]
+- [[Building normalization dictionary|Building-normalization-map]]
+- [[Building concepts dictionary|Building-concepts-dictionary]]
 
 # Other
 - [[Contact]]
