@@ -6,4 +6,5 @@ The normalizer model requires one dependency, a file in the format of the SPECIA
 
 To train the model run the following command from the BioMedICUS home directory
 
-    bin/runClass.sh edu.umn.biomedicus.normalization.NormalizerModelBuilder -l [path-to-lragr-file]
+    bin/runClass.sh edu.umn.biomedicus.normalization.NormalizerModelBuilder -l [path-to-lragr-file] \
+    [output-path-of-model]
