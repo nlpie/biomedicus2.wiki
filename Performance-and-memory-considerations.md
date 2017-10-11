@@ -1,0 +1,51 @@
+BioMedICUS has a number of components that can be run either from using a disk based model (faster startup, lower memory, slower runtime), or from using a memory based model (slower startup, higher memory, faster runtime). 
+
+### Vocabulary
+
+Configuration parameter: vocabulary.inMemory
+
+|                      | In Memory | On Disk |
+|----------------------|-----------|---------|
+| Startup time         | 4.3 sec   | 2 sec   |
+| Heap overhead        | ~ 100 mb  | -       |
+| Per document runtime |  0.205 sec (entire system) | 0.21 sec (entire system)  |
+
+### TnT part of speech tagger
+
+Configuration parameter: tnt.word.inMemory
+
+|                      | In Memory | On Disk |
+|----------------------|-----------|---------|
+| Startup time         | 8.3 sec   | 2 sec  |
+| Heap overhead        | ~ 500 mb  | -       |
+| Per document runtime | 0.008 sec | 0.085 sec |
+
+### Normalizer
+
+Configuration parameter: normalization.inMemory
+
+|                      | In Memory | On Disk |
+|----------------------|-----------|---------|
+| Startup time         | 0.4 sec   | 0.2 sec |
+| Heap overhead        | ~ 0 mb    | -       |
+| Per document runtime | 0.005 sec | 0.005 sec |
+
+### Acronyms
+
+Configuration parameter: acronym.senseMap.inMemory
+
+|                      | In Memory | On Disk |
+|----------------------|-----------|---------|
+| Startup time         | 1 min 54 sec | 3.3 sec |
+| Heap overhead        | ~ 8 gb    |         |
+| Per document runtime | 0.006 sec | 0.3 sec |
+
+### Concepts
+
+Configuration parameter: concepts.inMemory
+
+|                      | In Memory | On Disk |
+|----------------------|-----------|---------|
+| Startup time         | 26 sec    | 0.9 sec |
+| Heap overhead        | ~ 3 gb    |         |
+| Per document runtime | 0.018 sec | 0.069 sec |
