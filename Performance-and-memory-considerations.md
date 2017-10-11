@@ -1,4 +1,6 @@
-BioMedICUS has a number of components that can be run either from using a disk based model (faster startup, lower memory, slower runtime), or from using a memory based model (slower startup, higher memory, faster runtime). 
+BioMedICUS has a number of components that can be run either from using a disk based model (faster startup, lower memory, slower runtime), or from using a memory based model (slower startup, higher memory, faster runtime).
+
+Each one is controlled by a configuration parameter in config/biomedicusConfiguration.yml. For more on configuration see [[Configuration|Configuration-and-runtime-environment]] 
 
 ### Vocabulary
 
