@@ -80,3 +80,7 @@ You can also run a CPE directly without launching the UI by using the runCPE.sh 
 
     ./runCPE.sh /path/to/CpeDescriptor.xml
 
+
+## Performance and Memory Considerations
+
+BioMedICUS has a number of large models that can either be stored in memory or read off the disk. How much memory BioMedICUS requires, how fast it starts up, and how fast it processes documents are all dependent on which models it loads into memory and which models it leaves on the disk. For more info on configuring these models see [[Performance and Memory Considerations|Performance-and-memory-considerations]]
