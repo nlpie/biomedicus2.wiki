@@ -2,6 +2,8 @@ BioMedICUS has a number of components that can be run either from using a disk b
 
 Each one is controlled by a configuration parameter in config/biomedicusConfiguration.yml. For more on configuration see [[Configuration|Configuration-and-runtime-environment]] 
 
+Below is some cursory data we collected on in-memory vs on-disk models. Document size and JVM Garbage Collector behavior can cause these to vary. 
+
 ### Vocabulary
 
 Configuration parameter: vocabulary.inMemory
@@ -11,6 +13,8 @@ Configuration parameter: vocabulary.inMemory
 | Startup time         | 4.3 sec   | 2 sec   |
 | Heap overhead        | ~ 100 mb  | -       |
 | Per document runtime |  0.205 sec (entire system) | 0.21 sec (entire system)  |
+
+Because the vocabulary model is used throughout the entire system it is difficult to lock down how much exactly this affects runtime.
 
 ### TnT part of speech tagger
 
