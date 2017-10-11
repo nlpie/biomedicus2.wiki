@@ -3,6 +3,7 @@
 - [[Installation / Getting Started|Installation]]
 - [[Headless Installation|Headless Installation]]
 - [[Running BioMedICUS Examples|Running-BioMedICUS]]
+- [[Performance and Memory Considerations|Performance-and-memory-considerations]]
 - [[Configuration|Configuration-and-runtime-environment]]
 - [[Pipeline Components|Pipeline-components]]
 - [[Model Files]]
