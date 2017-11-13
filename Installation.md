@@ -1,7 +1,6 @@
 Note: for installation on a remote server with a GUI, see [[Headless Installation|Headless Installation]]
 
-Prerequisites
-------------------------------------------------------------------------------------------------------------------------
+## Prerequisites
 
 The following 3rd-party tools need to be installed to download, compile and run BioMedICUS:
 
@@ -14,8 +13,7 @@ The following 3rd-party tools need to be installed to download, compile and run 
  1.  Git: [download](http://git-scm.com)
  2.  Maven: [download](http://maven.apache.org)
 
-Environment Variables
-------------------------------------------------------------------------------------------------------------------------
+## Environment Variables
 
 The following environment variables need to be set:
 
@@ -39,8 +37,7 @@ The following environment variables need to be set:
     *   Try 'echo $JAVA_HOME' to make sure the environment is pointing to the right Java version (currently 1.8.0)
  
 
-Getting BioMedICUS
-------------------------------------------------------------------------------------------------------------------------
+## Getting BioMedICUS
 
 ### Option A [Recommended]: Install prebuilt version of BioMedICUS
 
@@ -56,10 +53,11 @@ Notes:
 
 *    This clone command will create a subdirectory called 'biomedicus' in the current working directory and create
      a git repository under that subdirectory.
+*    You will need to build BioMedICUS after cloning, further instructions on that are located [here](https://github.com/nlpie/biomedicus/wiki/Building-from-source).
 
 
-Downloading Large Model Files
-------------------------------------------------------------------------------------------------------------------------
+## Downloading Large Model Files
+
 BioMedICUS requires a corresponding set of data files. There are two options for data models for BioMedICUS.
 
 ### Option A: More comprehensive, requires UMLS License
@@ -76,16 +74,14 @@ This option does not contain some sources that the previous option has, but can 
 
 After choosing an option, extract all the files from the downloaded zip into a folder named "data" in the root directory of the BioMedICUS system above.
 
-Configuration
--------------
+## Configuration
 
 BioMedICUS is configured by files in the "config" folder, the main configuration being the "biomedicusConfiguration.yml" file. More information about configuring BioMedICUS can be found on the [[Configuration|Configuration-and-runtime-environment]] page.
 
-Launching BioMedICUS Outside of "bin/" Scripts
-----------------------------------------------
+## Launching BioMedICUS Outside of "bin/" Scripts
 
 If you want to launch BioMedICUS without using the scripts in the bin folder, either from an IDE or from terminal, you need to specify the location of the BioMedICUS home directory using the java property -Dbiomedicus.paths.home={path-to-biomedicus}.
 
-Next Steps
-----------
+## Next Steps
+
 After you have a working release of BioMedICUS, either by downloading a release version or by [[building from source|Building-from-source]], see [[running BioMedICUS|Running-BioMedICUS]] for information on how to run the processing pipeline.
