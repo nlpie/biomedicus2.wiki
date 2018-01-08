@@ -23,7 +23,7 @@
 - [[Configuration and Settings|Configuration-and-Settings]]
 - [[Logging|Dev-logging]]
 - [[Vocabulary/Word Indexes|Vocabulary-and-Word-Indexes]]
-- [[Label Patterns|Label-patterns]]
+- [[TagEx|TagEx]]
 - [[Versions|Versions]]
 
 ### Training Models
