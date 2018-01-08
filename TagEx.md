@@ -100,3 +100,85 @@ Repetitions can follow any group or Type Match.
 ### One-token concepts
 
     [!DictionaryConcept ParseToken]
+
+## API / Usage
+
+### Relevant classes
+
+- ```edu.umn.biomedicus.framework.Searcher``` in biomedicus-core: Interface representing an in-progress search of a TagEx expression on a specific document. Stores all the relevant data about where in the document the search is, what the results are. Functionality for iterating through results of the search.
+- ```edu.umn.biomedicus.framework.SearchExpr``` in biomedicus-core: Implementation of the search graph and all the logic for performing the search.
+- ```edu.umn.biomedicus.framework.SearchExprFactory``` in biomedicus-core: Injectable factory which can be used to create new instances of a ```SearchExpr```.
+
+### Usage
+
+To use TagEx, inject the ```SearchExprFactory``` into a document processor implementation and use the factory to create a ```SearchExpr``` object. Then, during processing, search each processed document, use results accordingly.
+
+#### Finding instances of matches (Java)
+```java
+...
+import edu.umn.biomedicus.framework.Searcher;
+import edu.umn.biomedicus.framework.SearchExpr;
+import edu.umn.biomedicus.framework.SearchExprFactory;
+
+public class AProcessor implements DocumentProcessor {
+  private final SearchExpr searchExpr;
+
+  @Inject
+  AProcessor(SearchExprFactory factory) {
+    searchExpr = factory.parse("[!DictionaryConcept ParseToken]");
+  }
+
+  @Override
+  public process(Document document) {
+    TextView systemView = StandardViews.getSystemView(document);
+
+    Searcher search = searchExpr.createSearcher(systemView);
+
+    while (searcher.search()) {
+      Span span = searcher.getSpan();
+
+      // Do something with span
+    }
+  }
+}
+```
+
+#### Finding instances of matches, accessing variables (kotlin)
+
+```kotlin
+class NumberRangesLabeler @Inject internal constructor(
+        searchExprFactory: SearchExprFactory
+): DocumentProcessor {
+    val expr = searchExprFactory.parse(
+            "(?<range> [?lower:Number] ParseToken<getText=\"-\"|i\"to\"> [upper:Number!]) | ParseToken<getText=i\"between\"> [?lower:Number] ParseToken<getText=\"and\"> [upper:Number!])"
+    )
+
+    override fun process(document: Document) {
+        val systemView = StandardViews.getSystemView(document)
+
+        val labeler = systemView.getLabeler(NumberRange::class.java)
+
+        val searcher = expr.createSearcher(systemView)
+
+        while (searcher.search()) {
+            @Suppress("UNCHECKED_CAST")
+            val lower = searcher.getLabel("lower").orElseThrow {
+                BiomedicusException("No lower")
+            } as Number
+
+            @Suppress("UNCHECKED_CAST")
+            val upper = searcher.getLabel("upper").orElseThrow {
+                BiomedicusException("No upper")
+            } as Number
+
+
+            val lowerValue = lower.value()
+            val upperValue = upper.value()
+            if (upperValue > lowerValue) {
+                val (startIndex, endIndex) = searcher.getSpan("range").get()
+                labeler.add(NumberRange(startIndex, endIndex, lowerValue, upperValue))
+            }
+        }
+    }
+}
+```
