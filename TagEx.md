@@ -1,6 +1,6 @@
 ## How it works
 
-A label pattern is compiled from a string expression into a directed graph (or non-deterministic finite automaton) of search operations. As it steps through the graph of search operations, the engine keeps track of two regions. First, there is a **search region**, which is the text that can be potentially consumed to match against the pattern. Second, there is the **matched region**. The matched region defines the portion of text that has already been matched by the visited nodes of the operations graph. Each search operation in the expression has the potential to expand the matched region. It does standard backingtracking as in regular expressions, where if an attempted path fails, it will unwind to a previous node and attempt a new path until it finds a match.
+A TagEx pattern is compiled from a string expression into a directed graph (or non-deterministic finite automaton) of search operations. As it steps through the graph of search operations, the engine keeps track of two regions. First, there is a **search region**, which is the text that can be potentially consumed to match against the pattern. Second, there is the **matched region**. The matched region defines the portion of text that has already been matched by the visited nodes of the operations graph. Each search operation in the expression has the potential to expand the matched region. It does standard backingtracking as in regular expressions, where if an attempted path fails, it will unwind to a previous node and attempt a new path until it finds a match.
 
 In a search process it terminates either as a success when it fulfills the pattern, returning the matched region as a hit, or as a failure when the search region has been exhausted without fulfilling the entire pattern. The search process can continue with the rest of the search region to find multiple instances of the same pattern. After a search, the searcher object makes available any group names or named types for access.
 
@@ -8,7 +8,7 @@ In a match process the engine will attempt to find a match as in search, returni
 
 ## Constructs and elements 
 ### Atomic Unit
-In regular expressions the atomic unit is either a character or a character group, e.g., [A-Za-z]. In label patterns the atomic unit is a *Type Match* defined by the following
+In regular expressions the atomic unit is either a character or a character group, e.g., [A-Za-z]. In TagEx the atomic unit is a *Type Match* defined by the following
 <pre>
 <i>typeMatch</i>       := variableName:<i>typeDescription</i>
                 := <i>typeDescription</i>
