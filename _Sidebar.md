@@ -12,7 +12,7 @@
 - [[UIMA Descriptors]]
 
 # Features
-- [[Label Patterns|Label-patterns-overview]]
+- [[TagEx|TagEx-overview]]
 
 # Developer
 - [[Building from Source|Building-from-source]]
