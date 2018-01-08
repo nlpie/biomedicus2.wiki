@@ -108,6 +108,7 @@ Repetitions can follow any group or Type Match.
 - ```edu.umn.biomedicus.framework.Searcher``` in biomedicus-core: Interface representing an in-progress search of a TagEx expression on a specific document. Stores all the relevant data about where in the document the search is, what the results are. Functionality for iterating through results of the search.
 - ```edu.umn.biomedicus.framework.SearchExpr``` in biomedicus-core: Implementation of the search graph and all the logic for performing the search.
 - ```edu.umn.biomedicus.framework.SearchExprFactory``` in biomedicus-core: Injectable factory which can be used to create new instances of a ```SearchExpr```.
+- ```edu.umn.biomedicus.vocabulary.VocabularySearchExprFactory``` in biomedicus-core: alternative to ```SearchExprFactory``` which is used to substitute vocabulary term indexes for words, can do integer equivalence in searching rather than string equivalence for the terms.
 
 ### Usage
 
