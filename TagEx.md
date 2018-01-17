@@ -10,7 +10,7 @@ In a match process the engine will attempt to find a match as in search, returni
 ### Atomic Unit
 In regular expressions the atomic unit is either a character or a character group, e.g., [A-Za-z]. In TagEx the atomic unit is a *Type Match* defined by the following
 <pre>
-<i>typeMatch</i>       := variableName:<i>typeDescription</i>
+<i>typeMatch</i>       := variableName:[<i>noTextBeforeOption</i>]<i>typeDescription</i>
                 := <i>typeDescription</i>
 <i>typeDescription</i> := TypeNameOrAlias<<i>properties</i>>
                 := TypeNameOrAlias
@@ -18,6 +18,7 @@ In regular expressions the atomic unit is either a character or a character grou
 <i>properties</i>      := accessor=value,<i>properties</i>
                 := accessor=value
                 := accessor=$BackReference
+[<i>noTextBeforeOption</i>] := ! or nothing
 </pre>
 
 Example:
@@ -29,6 +30,7 @@ Definitions
 - TypeNameOrAlias: the java qualified type name of the labeled type, also accepts a map of aliases for shortened names
 - accessor=value: a property qualifier, only matches if the result of calling the accessor method provides the defined value. Values can be strings, booleans, or numbers—either floating point or integer values.
 - accessor=$BackReference: references to a group name or variable named type match previously found by the engine. In this case the accessor method needs to return a span equal to the span of that matched group or variable-named type in order for the type match to succeed.
+- noTextBeforeOption: an option for type matches which makes sure they are not preceded by any non-whitespace characters.
 
 ### High level constructs (in order of operation precedence)
 - Alternation: _A | B_ 
