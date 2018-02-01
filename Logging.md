@@ -9,3 +9,7 @@ Biomedicus uses log4j2 as the logging backend. See https://logging.apache.org/lo
 * INFO - A normal logging message showing the status of the system. Should occur a constant number of times per system run. Examples are a model finishing loading or a pipeline starting running.
 * DEBUG - A more detailed logging message, status messages with the granularity of once per document or higher.
 * TRACE - The most detailed logging level, status messages that happen more than once per document.
+
+### Configuring
+
+By default BioMedICUS uses the configuration in logs/logging.xml. It will also accept a -Xlog4j.configurationFile system property leading to a log4j2 configuration file.
