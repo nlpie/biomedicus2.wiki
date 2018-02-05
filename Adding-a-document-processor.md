@@ -180,7 +180,7 @@ class ExampleProcessor @Inject constructor(
 
 ## Loading and sharing resources with DocumentProcessors
 
-Instances of ```DocumentProcessor``` are created once per document, if we have some resource that we need to load 
+Instances of ```DocumentProcessor``` are created once per document, if we have some resource that we need to load we have to use a separate class that will load the data and be injected by Guice into any ```DocumentProcessor``` classes that need it.
 
 ### Java
 
