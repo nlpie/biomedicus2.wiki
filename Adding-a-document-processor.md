@@ -14,7 +14,7 @@ When a pipeline is processing documents, for each document, it creates an instan
 
 - To isolate state
 
-    In UIMA, where single instances of Annotator implementations are responsible for processing multiple documents, parallel pipelines use one instance to process all documents processed per thread. If you try to collect information into the class fields of an Annotator it will only contain information about the documents processed by that thread. So you either need to use a resource object anyways, or set multipleDeploymentAllowed to false deep inside a descriptor xml, removing per-document parallelism for that Annotator.
+    In UIMA, where single instances of Annotator implementations are responsible for processing multiple documents, parallel pipelines use one instance to process all documents processed per thread. If you try to collect information into the class fields of an Annotator, it will only contain information about the documents processed by that thread. You will need to either use a resource object regardless or set multipleDeploymentAllowed to false deep inside a descriptor xml, removing per-document parallelism for that Annotator.
 
     The leakage of document-specific state is a big potential source of bugs, where data that is specific to one document remains in the class state between documents.
 
@@ -107,7 +107,7 @@ Copy this descriptor to
 
     distribution/src/main/resources/ae/annotator
 
-This is the standard place for AE descriptors in BioMedICUS and give it a name describing your document processor. Edit the fields on the descriptor, putting the full class name like ```edu.umn.biomedicus.ExampleProcessor``` into the documentProcessor configuration parameter setting value. After BioMedICUS is built, the descriptor will be in the desc/ directory and can then be imported into a CPE or loaded in the CPM configurator like any other analysis engine.
+This is the standard place for AE descriptors in BioMedICUS and give it a name describing your document processor. Edit the fields on the descriptor, putting the full class name, like ```edu.umn.biomedicus.ExampleProcessor``` into the documentProcessor configuration parameter setting value. After BioMedICUS is built, the descriptor will be in the desc/ directory and can then be imported into a CPE or loaded in the CPM configurator like any other analysis engine.
 
 ## Parameterizing the document processor
 
@@ -180,7 +180,7 @@ class ExampleProcessor @Inject constructor(
 
 ## Loading and sharing resources with DocumentProcessors
 
-Instances of ```DocumentProcessor``` are created once per document, if we have some resource that we need to load we have to use a separate class that will load the data and be injected by Guice into any ```DocumentProcessor``` classes that need it.
+Instances of ```DocumentProcessor``` are created once per document. When a processor requires external resources, a companion class that loads the data is necessary. This class will be injected by Guice into any ```DocumentProcessor``` classes that need it.
 
 ### Java
 
