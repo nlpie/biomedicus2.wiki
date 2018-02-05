@@ -16,7 +16,7 @@ When a pipeline is processing documents, for each document, it creates an instan
 
     In UIMA, where single instances of Annotator implementations are responsible for processing multiple documents, parallel pipelines use one instance to process all documents processed per thread. If you try to collect information into the class fields of an Annotator, it will only contain information about the documents processed by that thread. You will need to either use a resource object regardless or set multipleDeploymentAllowed to false deep inside a descriptor xml, removing per-document parallelism for that Annotator.
 
-    The leakage of document-specific state is a big potential source of bugs, where data that is specific to one document remains in the class state between documents.
+    The leakage of document-specific state is a large source of potential bugs, where data that is specific to one document remains in the class state between documents.
 
 - To force developers to use external resources for IO-intensive tasks
 
