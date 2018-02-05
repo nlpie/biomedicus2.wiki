@@ -182,7 +182,7 @@ class ExampleProcessor @Inject constructor(
 
 Instances of ```DocumentProcessor``` are created once per document, if we have some resource that we need to load 
 
-### java
+### Java
 
 ```java
 public class SomeResource {
