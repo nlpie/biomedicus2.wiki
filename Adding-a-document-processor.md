@@ -222,7 +222,7 @@ class SomeResource(val values: List<String>) {
 }
 ```
 
-Here we have created a model class called ```SomeResource```. You can see that it is annotated with the @Singleton annotation, meaning that it will be instantiated once per application run and stored for when it is needed by our dependency injection framework, [Google Guice](https://github.com/google/guice/wiki/Motivation). We can then inject that SomeResource into any DocumentProcessor classes that need it. This is necessary because ```SomeResource``` needs to load data off the disk and store it in memory, something that we only want to do once, even if there are many threads processing documents.
+Here we have created a model class called ```SomeResource```. You can see that it is annotated with the ```@Singleton``` annotation, meaning that it will be instantiated once per application run and stored for when it is needed by our dependency injection framework, [Google Guice](https://github.com/google/guice/wiki/Motivation). We can then inject that ```SomeResource``` into any ```DocumentProcessor``` classes that need it. This is necessary because ```SomeResource``` needs to load data off the disk and store it in memory, something that we only want to do once, even if there are many threads processing documents.
 
 ### Injecting resources using Java
 
