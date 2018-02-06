@@ -161,7 +161,9 @@ public class ExampleProcessorJava implements DocumentProcessor {
   private final String setting;
 
   @Inject
-  public ExampleProcessorJava(@ProcessorSetting("examples.settingKey") String setting) {
+  public ExampleProcessorJava(
+           @ProcessorSetting("examples.settingKey") String setting
+  ) {
     this.setting = setting;
   }
 ...
