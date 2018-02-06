@@ -185,6 +185,7 @@ Instances of ```DocumentProcessor``` are created once per document. When a proce
 ### Java
 
 ```java
+@Singleton
 public class SomeResource {
   private final List<String> values;
 
@@ -192,7 +193,9 @@ public class SomeResource {
     this.values = values;
   }
 
-  @Inject SomeResource(@Setting("examples.valuesPath") String valuesPath) throws IOException {
+  @Inject SomeResource(
+            @Setting("examples.valuesPath") String valuesPath
+  ) throws IOException {
     this(Files.readAllLines(Paths.get(valuesPath)));
   }
 
