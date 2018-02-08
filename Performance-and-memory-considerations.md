@@ -55,3 +55,9 @@ Configuration parameter: concepts.inMemory
 | Startup time         | 26 sec    | 0.9 sec |
 | Heap overhead        | ~ 3 gb    |         |
 | Per document runtime | 0.018 sec | 0.069 sec |
+
+## Recommendations
+
+If you are looking for some extra performance and are running 1000+ documents, consider stating by putting the part of speech tagger and concepts dictionaries into memory. That should still fit in 8 GB of heap space (-Xmx8g).
+
+If you have enough memory, also consider placing the Acronym sense vectors in memory, this will bring the requirements up to around 13 GB of heap space.
