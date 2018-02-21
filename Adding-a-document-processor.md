@@ -44,12 +44,9 @@ import javax.annotation.Nonnull;
 public class ExampleProcessorJava implements DocumentProcessor {
   @Override
   public void process(@Nonnull Document document) throws BiomedicusException {
-    // get the LabeledText that contains all of the system's work
-    LabeledText text = TextIdentifiers.getSystemLabeledText(document);
-
     // get label indices
-    LabelIndex<Sentence> sentences = text.labelIndex(Sentence.class);
-    LabelIndex<ParseToken> parseTokens = text.labelIndex(ParseToken.class);
+    LabelIndex<Sentence> sentences = document.labelIndex(Sentence.class);
+    LabelIndex<ParseToken> parseTokens = document.labelIndex(ParseToken.class);
 
     // iterate over sentences in the document
     for (Sentence sentence : sentences) {
@@ -74,12 +71,9 @@ import edu.umn.nlpengine.Document
 
 class ExampleProcessor : DocumentProcessor {
     override fun process(document: Document) {
-        // get the LabeledText that contains all the system's work
-        val text = TextIdentifiers.getSystemLabeledText(document)
-
         // get label indices
-        val sentences = text.labelIndex<Sentence>()
-        val tokens = text.labelIndex<ParseToken>()
+        val sentences = document.labelIndex<Sentence>()
+        val tokens = document.labelIndex<ParseToken>()
 
         // iterate over all sentences in the document
         for (sentence in sentences) {
@@ -243,12 +237,9 @@ public class ExampleProcessorJava implements DocumentProcessor {
 
   @Override
   public void process(@Nonnull Document document) throws BiomedicusException {
-    // get the LabeledText that contains all of the system's work
-    LabeledText text = TextIdentifiers.getSystemLabeledText(document);
-
     // get label indices
-    LabelIndex<Sentence> sentences = text.labelIndex(Sentence.class);
-    LabelIndex<ParseToken> parseTokens = text.labelIndex(ParseToken.class);
+    LabelIndex<Sentence> sentences = document.labelIndex(Sentence.class);
+    LabelIndex<ParseToken> parseTokens = document.labelIndex(ParseToken.class);
 
     // iterate over sentences in the document
     for (Sentence sentence : sentences) {
@@ -273,12 +264,9 @@ class ExampleProcessor @Inject constructor(
         val someResource: SomeResource
 ) : DocumentProcessor {
     override fun process(document: Document) {
-        // get the LabeledText that contains all the system's work
-        val text = TextIdentifiers.getSystemLabeledText(document)
-
         // get label indices
-        val sentences = text.labelIndex<Sentence>()
-        val tokens = text.labelIndex<ParseToken>()
+        val sentences = document.labelIndex<Sentence>()
+        val tokens = document.labelIndex<ParseToken>()
 
         // iterate over all sentences in the document
         for (sentence in sentences) {
