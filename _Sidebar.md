@@ -28,6 +28,7 @@
 
 ### Training Models
 - [[Building vocabulary|Building-vocabulary]]
+- [[Training TnT Part-of-speech tagger|Training-TnT-Part-of-speech-tagger]]
 - [[Training acronym annotator|Training-acronym-annotator]]
 - [[Training sentence segmenter|Training-sentence-segmenter]]
 - [[Building normalization dictionary|Building-normalization-map]]
