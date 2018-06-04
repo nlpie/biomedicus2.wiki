@@ -7,7 +7,7 @@ BioMedICUS trains the Part of speech tagger using the Sentence, ParseToken, and 
 
 ### Training
 
-To train BioMedICUS uses a UIMA pipeline including the source of documents above, and then desc/ae/training/TntModelTrainer.xml on the pipeline.
+To train BioMedICUS uses a UIMA pipeline including a collection reader / source of the documents above, and then desc/ae/training/TntModelTrainer.xml on the pipeline.
 
 ### Data
 
