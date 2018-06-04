@@ -16,5 +16,4 @@ To train BioMedICUS uses a UIMA pipeline including the source of documents above
 - words: Word models consistenting of two different types of models
   - Known word models: consisting of a *-candidates and a *-words tables. The candidates table is a mapping from the UTF-8 bytes of the candidates word String to an array of the byte-serialized Integer of each PartOfSpeech  (edu.umn.biomedicus.common.types.syntax.PartOfSpeech) ordinal. The words table is a mapping from the part-of-speech ordinal bytes concatenated with the word String bytes to a byte-serialized Double of the probability.
   - Suffix models: A mapping from part-of-speech ordinal bytes concatenated with the suffix String bytes to a byte-serialized Double of the probability.
-
-For more information see source code [RocksDbDataStoreFactory](https://github.com/nlpie/biomedicus/blob/966586f05bf4e15eb1c49613d5c9eb125f5df999/biomedicus-core/src/main/java/edu/umn/biomedicus/tnt/RocksDbDataStoreFactory.java).
+  For more information see source code [RocksDbDataStoreFactory](https://github.com/nlpie/biomedicus/blob/966586f05bf4e15eb1c49613d5c9eb125f5df999/biomedicus-core/src/main/java/edu/umn/biomedicus/tnt/RocksDbDataStoreFactory.java).
