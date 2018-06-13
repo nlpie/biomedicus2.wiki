@@ -15,7 +15,7 @@ If you do not have java running you can find installations on installing the jdk
 Set the version of BioMedICUS you want to use:
 
 ```bash
-$ VERSION=1.8.1
+$ VERSION=1.8.4
 ```
 
 Download BioMedICUS from the GitHub releases page:
