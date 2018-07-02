@@ -16,7 +16,7 @@
 
 # Developer
 - [[Building from Source|Building-from-source]]
-- [[Processing Components (and creation)|Processing-components-(and-how-to-create-one)]]
+- [[Processing Components|Processing-components]]
 - [[Labels and Type System|Labels-and-Type-System]]
 - [[Adding a type|Adding-a-type]]
 - [[IntelliJ Setup]]
