@@ -98,3 +98,59 @@ class ExampleKotlinTask : DocumentTask {
     }
 }
 ~~~
+
+## Paramaterization
+
+## Java
+
+~~~Java
+import edu.umn.biomedicus.annotations.ComponentSetting;
+import edu.umn.biomedicus.sentences.Sentence;
+import edu.umn.nlpengine.Document;
+import edu.umn.nlpengine.DocumentTask;
+import javax.annotation.Nonnull;
+import javax.inject.Inject;
+
+public class ExampleJavaTask implements DocumentTask {
+
+  private final boolean doSomething;
+
+  @Inject
+  ExampleJavaTask(@ComponentSetting("example.doSomething") Boolean doSomething) {
+    this.doSomething = doSomething;
+  }
+
+  @Override
+  public void run(@Nonnull Document document) {
+    for (Sentence sentence : document.labelIndex(Sentence.class)) {
+      if ("something".contentEquals(sentence.getCoveredText()) && doSomething) {
+        // do something
+      }
+    }
+  }
+}
+~~~
+
+### Kotlin
+~~~Kotlin
+
+import edu.umn.biomedicus.annotations.ComponentSetting
+import edu.umn.biomedicus.sentences.Sentence
+import edu.umn.nlpengine.Document
+import edu.umn.nlpengine.DocumentTask
+import edu.umn.nlpengine.labelIndex
+import javax.inject.Inject
+
+class ExampleKotlinTask @Inject constructor(
+    @ComponentSetting("example.doSomething") val doSomething: Boolean
+): DocumentTask {
+    override fun run(document: Document) {
+        for (sentence in document.labelIndex<Sentence>()) {
+            val coveredText = sentence.coveredText ?: error("no covered text")
+            if (doSomething && "something".contentEquals(coveredText)) {
+                // do something
+            }
+        }
+    }
+}
+~~~
