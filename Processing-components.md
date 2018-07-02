@@ -100,6 +100,8 @@ class ExampleKotlinTask : DocumentTask {
 ~~~
 
 ## Paramaterization
+Parameters can be injected into the processor by defining them in the descriptor, or in the ```config/biomedicusConfiguration.yml``` file (Located at ```biomedicus-core/src/main/resources/biomedicusConfiguration.yml``` before building). Settings in the descriptor take precedence over settings defined in biomedicusConfiguration.yml. 
+
 
 ## Java
 
@@ -132,7 +134,7 @@ public class ExampleJavaTask implements DocumentTask {
 ~~~
 
 ### Kotlin
-~~~Kotlin
+~~~kotlin
 
 import edu.umn.biomedicus.annotations.ComponentSetting
 import edu.umn.biomedicus.sentences.Sentence
@@ -154,3 +156,40 @@ class ExampleKotlinTask @Inject constructor(
     }
 }
 ~~~
+
+### Configuring in biomedicusConfiguration.yml
+```yaml
+...
+settings:
+  ...
+  example:
+    doSomething: Yes
+  ...
+```
+
+### Configuring in the descriptor
+
+```xml
+<analysisEngineDescription>
+  ...
+  <analysisEngineMetadata>
+    ...
+    <configurationParameters>
+      <configurationParameter>
+        <name>example.doSomething</name>
+        <type>Boolean</type>
+      </configurationParameter>
+      ...
+    </configurationParameters>
+    <configurationParameterSettings>
+      <!-- defining a default value -->
+      <nameValuePair>
+        <name>example.doSomething</name>
+        <value>
+          <boolean>true</boolean>
+        </value>
+      </nameValuePair>
+    ...
+  </analysisEngineMetadata>
+  ...
+</analysisEngineDescription>
