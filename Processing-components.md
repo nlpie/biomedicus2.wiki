@@ -99,9 +99,9 @@ class ExampleKotlinTask : DocumentTask {
 }
 ~~~
 
-## Running our document processor in UIMA
+## Running our component in UIMA
 
-In order to run our document processor, we create an annotation engine descriptor. There is a template for the annotation engine descriptor located at 
+In order to run our component, we create an annotation engine descriptor. There is a template for the annotation engine descriptor located at 
 
     biomedicus-distribution/src/main/templates/DocumentPipelineComponent.xml. 
 
@@ -109,11 +109,10 @@ Copy this descriptor to
 
     distribution/src/main/resources/ae/annotator
 
-This is the standard place for AE descriptors in BioMedICUS. Give it a name describing your document processor. Edit the fields on the descriptor, putting the full class name, like ```edu.umn.biomedicus.ExampleKotlinTask``` into the pipelineComponent configuration parameter setting value. After BioMedICUS is built, the descriptor will be in the desc/ directory and can then be imported into a CPE or loaded in the CPM configurator like any other analysis engine.
+This is the standard place for AE descriptors in BioMedICUS. Give it a file name describing your component. Edit the fields on the descriptor, putting the full class name, like ```edu.umn.biomedicus.ExampleKotlinTask``` into the pipelineComponent configuration parameter setting value. After BioMedICUS is built, the descriptor will be in the desc/ directory and can then be imported into a CPE or loaded in the CPM configurator like any other analysis engine.
 
 ## Paramaterization
 Parameters can be injected into the processor by defining them in the descriptor, or in the ```config/biomedicusConfiguration.yml``` file (Located at ```biomedicus-core/src/main/resources/biomedicusConfiguration.yml``` before building). Settings in the descriptor take precedence over settings defined in biomedicusConfiguration.yml. 
-
 
 ## Java
 
