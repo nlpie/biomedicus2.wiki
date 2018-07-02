@@ -60,4 +60,41 @@ Processors are useful when
 - You need to share a resource between multiple processors and do not want to use a singleton resource.
 
 ## Task Example
+### Java
+~~~Java
+import edu.umn.biomedicus.sentences.Sentence;
+import edu.umn.nlpengine.Document;
+import edu.umn.nlpengine.DocumentTask;
+import javax.annotation.Nonnull;
 
+public class ExampleJavaTask implements DocumentTask {
+  @Override
+  public void run(@Nonnull Document document) {
+    for (Sentence sentence : document.labelIndex(Sentence.class)) {
+      if ("something".contentEquals(sentence.getCoveredText())) {
+        // do something
+      }
+    }
+  }
+}
+~~~
+
+### Kotlin
+
+~~~Kotlin
+import edu.umn.biomedicus.sentences.Sentence
+import edu.umn.nlpengine.Document
+import edu.umn.nlpengine.DocumentTask
+import edu.umn.nlpengine.labelIndex
+
+class ExampleKotlinTask : DocumentTask {
+    override fun run(document: Document) {
+        for (sentence in document.labelIndex<Sentence>()) {
+            val coveredText = sentence.coveredText ?: error("no covered text")
+            if ("something".contentEquals(coveredText)) {
+                // do something
+            }
+        }
+    }
+}
+~~~
