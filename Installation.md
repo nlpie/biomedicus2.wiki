@@ -4,9 +4,9 @@ Note: for installation on a remote server with a GUI, see [[Headless Installatio
 
 The following 3rd-party tools need to be installed to download, compile and run BioMedICUS:
 
- 1.  Java SE Development Kit 8: [download](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
- 2. OS X or other *nix operating system, Windows is not officially supported, but if you are familiar with Java you should be able to get it to work.
- 3. BioMedICUS currently requires around 12 gb of memory to function properly.
+ 1.  Java SE Development Kit 8: [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) or [OpenJDK](http://openjdk.java.net/install/).
+ 2. OS X or other *nix operating system, Windows is not officially supported, you will need to build [RocksDB](https://github.com/facebook/rocksdb/wiki/Building-on-Windows) and substitute its jar.
+3. BioMedICUS currently requires around 2 GB of memory to run using models on disk, 12 GB of memory to completely load models into memory. See [[Performance and memory considerations]].
 
 ### Optional Prerequisites (for working with source code)
 
