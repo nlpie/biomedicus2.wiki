@@ -114,7 +114,7 @@ This is the standard place for AE descriptors in BioMedICUS. Give it a file name
 ## Paramaterization
 Parameters can be injected into the processor by defining them in the descriptor, or in the ```config/biomedicusConfiguration.yml``` file (Located at ```biomedicus-core/src/main/resources/biomedicusConfiguration.yml``` before building). Settings in the descriptor take precedence over settings defined in biomedicusConfiguration.yml. 
 
-## Java
+## Injecting settings in Java
 
 ~~~Java
 import edu.umn.biomedicus.annotations.ComponentSetting;
@@ -144,7 +144,7 @@ public class ExampleJavaTask implements DocumentTask {
 }
 ~~~
 
-### Kotlin
+### Injecting settings in Kotlin
 ~~~kotlin
 
 import edu.umn.biomedicus.annotations.ComponentSetting
@@ -204,3 +204,113 @@ settings:
   </analysisEngineMetadata>
   ...
 </analysisEngineDescription>
+
+## Shared resources
+
+During development there may be some kind of processing that requires a shared resources, between multiple tasks of the same class, or between multiple tasks/processors of different classes. In order to only load this resource once, we use a global ```@Singleton``` object which our dependency injection framework will automatically create and load into any classes that need it.
+
+### Java
+
+```java
+@Singleton
+public class SomeResource {
+  private final List<String> values;
+
+  public SomeResource(List<String> values) {
+    this.values = values;
+  }
+
+  @Inject SomeResource(
+            @Setting("examples.valuesPath") String valuesPath
+  ) throws IOException {
+    this(Files.readAllLines(Paths.get(valuesPath)));
+  }
+
+  public boolean checkSomething(String text) {
+    return values.contains(text);
+  }
+}
+```
+
+### Kotlin
+```kotlin
+@Singleton
+class SomeResource(val values: List<String>) {
+
+    @Inject constructor(
+            @Setting("examples.valuesPath") valuesPath: String
+    ) : this(File(valuesPath).readLines())
+
+    fun checkSomething(text: String): Boolean {
+        return values.contains(text)
+    }
+}
+```
+
+Here we have created a model class called ```SomeResource```. You can see that it is annotated with the ```@Singleton``` annotation, meaning that it will be instantiated once per application run and stored for when it is needed by our dependency injection framework, [Google Guice](https://github.com/google/guice/wiki/Motivation). We can then inject that ```SomeResource``` into any ```DocumentProcessor``` classes that need it. This is necessary because ```SomeResource``` needs to load data off the disk and store it in memory, something that we only want to do once, even if there are many threads processing documents.
+
+### Injecting resources using Java
+
+```java
+public class ExampleProcessorJava implements DocumentProcessor {
+
+  private final String setting;
+  private final SomeResource someResource;
+
+  @Inject
+  public ExampleProcessorJava(
+      @Setting("examples.settingKey") String setting,
+      SomeResource someResource
+  ) {
+    this.setting = setting;
+    this.someResource = someResource;
+  }
+
+  @Override
+  public void process(@Nonnull Document document) throws BiomedicusException {
+    // get label indices
+    LabelIndex<Sentence> sentences = document.labelIndex(Sentence.class);
+    LabelIndex<ParseToken> parseTokens = document.labelIndex(ParseToken.class);
+
+    // iterate over sentences in the document
+    for (Sentence sentence : sentences) {
+      // get index of all the tokens in the sentence
+      LabelIndex<ParseToken> sentenceTokens = parseTokens.insideSpan(sentence);
+      for (ParseToken sentenceToken : sentenceTokens) {
+        if (someResource.checkSomething(sentenceToken.getText())) {
+          // do something
+        }
+      }
+    }
+
+  }
+}
+```
+
+### Injecting resources using Kotlin
+
+```kotlin
+class ExampleProcessor @Inject constructor(
+        @Setting("examples.settingKey") val setting: String,
+        val someResource: SomeResource
+) : DocumentProcessor {
+    override fun process(document: Document) {
+        // get label indices
+        val sentences = document.labelIndex<Sentence>()
+        val tokens = document.labelIndex<ParseToken>()
+
+        // iterate over all sentences in the document
+        for (sentence in sentences) {
+            // get index of all the tokens in the sentence
+            val sentenceTokens = tokens.insideSpan(sentence)
+            for (sentenceToken in sentenceTokens) {
+                if (someResource.checkSomething(sentenceToken.text)) {
+                    // do something
+                }
+            }
+        }
+    }
+}
+```
+
+
