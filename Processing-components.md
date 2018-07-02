@@ -169,7 +169,7 @@ class ExampleKotlinTask @Inject constructor(
 ~~~
 
 ### Configuring in biomedicusConfiguration.yml
-```yaml
+~~~yaml
 ...
 settings:
   ...
