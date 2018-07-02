@@ -1,1 +1,61 @@
 ## Conceptual overview
+
+BioMedICUS has two ways of processing documents in the pipeline. Both ways have Artifact variants, and Document variants, which use a configuration parameter to work on a specific document of the Artifact.
+
+The first way is implementing the DocumentTask and ArtifactTask interfaces:
+
+~~~Kotlin
+/**
+ * An operation to be run once on one of the [Document] objects on each [Artifact] in the pipeline.
+ * One instance is created per [Artifact] and [run] is called exactly once per instance.
+ */
+interface DocumentTask  {
+    /**
+     * Performs the processing on the [document] this operation is responsible for processing.
+     */
+    fun run(document: Document)
+}
+~~~
+
+The second way is implementing the DocumentsProcessor and ArtifactsProcessor interfaces:
+
+~~~Kotlin
+/**
+ * Responsible for performing processing on a [Document] from every [Artifact] in
+ * the pipeline. Is instantiated once, globally, and [process] is called for every [Artifact],
+ * potentially from multiple threads. Implementations are responsible for thread-safety in the
+ * [process] method.
+ */
+interface DocumentsProcessor {
+    /**
+     * Performs processing on one of the [Document] in the collection of [Artifact] objects being
+     * processed.
+     */
+    fun process(document: Document)
+
+    /**
+     * Called once all the [Artifact] objects in the collection are finished processing.
+     */
+    fun done() {}
+}
+~~~
+
+### Tasks
+
+The *Task classes are created/instantiated once per Artifact/Document, run is called with that Artifact/Document, and then discarded. This allows us to isolate scope for the Artifact/Document and makes concurrency easy. A class and its run method will only be called on one Artifact/Document at any time.
+
+![Tasks Figure](https://nlpie.github.io/biomedicus/doc/tasks.png)
+
+By default you should use task because it will prevent any bugs from data leaking between Artifacts.
+
+### Processors
+
+The *Processor classes are created/instatiated once per pipeline run, and process is called on every Artifact/Document, potentially by more than one thread at a time. This means that the developer is responsible for managing concurrency in the class implementation.
+
+![Processors Figure](https://nlpie.github.io/biomedicus/doc/processors.png)
+
+Processors are useful when
+- You need to collect information from multiple Artifacts.
+- You need to do processing after the entire pipeline is complete.
+- You need to share a resource between multiple processors and do not want to use a singleton resource.
+
