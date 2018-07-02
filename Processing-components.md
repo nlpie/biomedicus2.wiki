@@ -176,11 +176,11 @@ settings:
   example:
     doSomething: Yes
   ...
-```
+~~~
 
 ### Configuring in the descriptor
 
-```xml
+~~~xml
 <analysisEngineDescription>
   ...
   <analysisEngineMetadata>
