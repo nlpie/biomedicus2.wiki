@@ -59,3 +59,5 @@ Processors are useful when
 - You need to do processing after the entire pipeline is complete.
 - You need to share a resource between multiple processors and do not want to use a singleton resource.
 
+## Task Example
+
