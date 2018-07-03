@@ -9,4 +9,11 @@ Above we can see in blue boxes all of the data structure types that can be creat
 * **Document** ([dokka](https://nlpie.github.io/biomedicus/doc/dokka/nlpengine/edu.umn.nlpengine/-document/index.html) [javadoc](https://nlpie.github.io/biomedicus/doc/javadoc/nlpengine/edu/umn/nlpengine/Document.html)): A piece of text, either a source text itself or some kind of related text, and all of the Labels / Annotations on that text. Examples of related text where multiple documents would be required are translations, associated text from the same record, or gold standard labeled data. 
 * **Label** ([dokka](https://nlpie.github.io/biomedicus/doc/dokka/nlpengine/edu.umn.nlpengine/-label/index.html) [javadoc](https://nlpie.github.io/biomedicus/doc/javadoc/nlpengine/edu/umn/nlpengine/Label.html)): The interface for a span / continuous part of document text labeled with data about the text. Implemented as concrete subclasses like Sentence or ParseToken.
 * **Labeler** ([dokka](https://nlpie.github.io/biomedicus/doc/dokka/nlpengine/edu.umn.nlpengine/-labeler/index.html) [javadoc](https://nlpie.github.io/biomedicus/doc/javadoc/nlpengine/edu/umn/nlpengine/Labeler.html)): A class for creating labels of a specific type on a Document.
-* **LabelIndex** ([dokka](https://nlpie.github.io/biomedicus/doc/dokka/nlpengine/edu.umn.nlpengine/-labelindex/index.html) [javadoc](https://nlpie.github.io/biomedicus/doc/javadoc/nlpengine/edu/umn/nlpengine/LabelIndex.html))
+* **LabelIndex** ([dokka](https://nlpie.github.io/biomedicus/doc/dokka/nlpengine/edu.umn.nlpengine/-label-index/index.html) [javadoc](https://nlpie.github.io/biomedicus/doc/javadoc/nlpengine/edu/umn/nlpengine/LabelIndex.html)): All of the labels of a specific type that have been attached to the document previously by a labeler in a pipeline component. A large number of methods for iterating those labels in different ways. Label indexes cannot be modified after the component that creates them using labeler.
+
+## Retrieving and using LabelIndexes
+
+
+
+## Retrieving and using Labelers
+
