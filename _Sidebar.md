@@ -17,15 +17,13 @@
 # Developer
 - [[Developer Overview]]
 - [[Building from Source]]
+- [[Data Structures and Type System]]
 - [[Processing Components]]
-- [[Labels and Type System]]
 - [[Adding a type]]
 - [[IntelliJ Setup]]
 - [[Configuration and Settings]]
 - [[Logging|Dev-logging]]
-- [[Vocabulary/Word Indexes|Vocabulary-and-Word-Indexes]]
 - [[TagEx]]
-- [[Versions|]]
 
 ### Training Models
 - [[Building vocabulary]]
