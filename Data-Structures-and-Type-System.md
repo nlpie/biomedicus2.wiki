@@ -23,10 +23,12 @@ Labelers are designed so that you will have one pipeline component that is respo
 
 ### Labeler
 To use a Labeler we retrieve the Labeler from the Document with the type of label. Then we create the label and use the addLabel method to add it to the Document.
+
 *Java*:
+
 ~~~java
 public void run(Document document) {
-  Labeler<Sentence> labeler = document.getLabeler(Sentence.class);
+  Labeler<Sentence> labeler = document.labeler(Sentence.class);
   Sentence sentence = new Sentence(0, 20);
   labeler.add(sentence);
   // Or
@@ -35,11 +37,12 @@ public void run(Document document) {
 ~~~
 
 *Kotlin*:
-~~kotlin
-import edu.umn.nlpengine.getLabeler
+
+~~~kotlin
+import edu.umn.nlpengine.labeler
 
 fun run(document: Document) {
-  val labeler = document.getLabeler<Sentence>();
+  val labeler = document.labeler<Sentence>();
   labeler.add(Sentence(0, 20))
 }
 ~~~
@@ -47,3 +50,35 @@ fun run(document: Document) {
 
 ### LabelIndex
 
+We retrieve LabelIndexes in the same way as Labelers above.
+
+*Java*:
+
+~~~java
+public void run(Document document) {
+  LabelIndex<Sentence> sentences = document.labelIndex(Sentence.class);
+  LabelIndex<ParseToken> tokens = document.labelIndex(ParseToken.class);
+  for (Sentence sentence : sentences) {
+    LabelIndex<ParseToken> tokensInSentence = tokens.insideSpan(sentence);
+    for (ParseToken token : tokensInSentence) {
+      // do something with sentence tokens
+    }
+  }
+}
+~~~
+
+*Kotlin*:
+
+~~~kotlin
+import edu.umn.nlpengine.labelIndex
+
+fun run(document: Document) {
+  val sentences = document.labelIndex<Sentence>()
+  val tokens = document.labelIndex<ParseToken>()
+  for (sentence : sentences) {
+    for (token : tokens.insideSpan(sentence)) {
+      // do something with tokens
+    }
+  }
+}
+~~~
