@@ -1,6 +1,6 @@
 ## Getting started
 
-BioMedICUS is written in the Java (JDK 8) and Kotlin (1.2) languages and runs on the JVM. You should be familiar with one or both of these languages. BioMedICUS uses the [Apache UIMA framework](https://uima.apache.org/) as its backend. You can find documentation for the version of UIMA that BioMedICUS uses [here](https://uima.apache.org/d/uimaj-2.10.2/index.html). You should be familiar with how UIMA descriptors and pipelines work.
+BioMedICUS is written in the Java (JDK 8) and Kotlin (1.2) languages and runs on the JVM. You should be familiar with Java or both of these languages. BioMedICUS uses the [Apache UIMA framework](https://uima.apache.org/) as its backend. You can find documentation for the version of UIMA that BioMedICUS uses [here](https://uima.apache.org/d/uimaj-2.10.2/index.html). You should be familiar with how UIMA descriptors and pipelines work.
 
 ### Project structure
 
