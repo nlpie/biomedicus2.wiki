@@ -48,7 +48,9 @@ public void run(Artifact artifact) {
 
 ## Labeler and LabelIndex Usage 
 
-Labelers are designed so that you will have one pipeline component that is responsible for labeling one or more types, and after that pipeline component is finished the label index for that type is locked and cannot be modified. 
+Labelers are designed so that you will have one pipeline component that is responsible for labeling one or more types, and after that pipeline component is finished the label index for that type is locked and cannot be modified. This is so that:
+- A clear dependency path is established between components and telling which component data came from is easier. This simplifies debugging and opens up the possibility of parallelized downstream processing.
+- Prevents bugs from conflicts introduced by modifying indexes and labels when previous components may have already used the labels.
 
 ### Labeler
 To use a Labeler we retrieve the Labeler from the Document with the type of label. Then we create the label and use the addLabel method to add it to the Document.
