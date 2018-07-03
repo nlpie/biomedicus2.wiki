@@ -212,106 +212,223 @@ During development there may be some kind of processing that requires a shared r
 
 ### Java
 
-```java
+~~~java
+import edu.umn.biomedicus.annotations.Setting;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
 @Singleton
-public class SomeResource {
+public class ExampleJavaResource {
+
   private final List<String> values;
 
-  public SomeResource(List<String> values) {
+  public ExampleJavaResource(List<String> values) {
     this.values = values;
   }
 
-  @Inject SomeResource(
-            @Setting("examples.valuesPath") String valuesPath
-  ) throws IOException {
-    this(Files.readAllLines(Paths.get(valuesPath)));
+  @Inject
+  public ExampleJavaResource(@Setting("example.valuesFile") Path valuesFile) throws IOException {
+    this(Files.readAllLines(valuesFile));
   }
 
-  public boolean checkSomething(String text) {
-    return values.contains(text);
+  public boolean isInValues(CharSequence cs) {
+    return values.stream().anyMatch(s -> s.contentEquals(cs));
   }
 }
-```
+~~~
 
 ### Kotlin
-```kotlin
+~~~kotlin
 @Singleton
-class SomeResource(val values: List<String>) {
-
+class ExampleKotlinResource(val values: List<String>) {
     @Inject constructor(
-            @Setting("examples.valuesPath") valuesPath: String
-    ) : this(File(valuesPath).readLines())
+        @Setting("example.valuesFile") valuesFile: Path
+    ) : this(Files.readAllLines(valuesFile))
 
-    fun checkSomething(text: String): Boolean {
-        return values.contains(text)
+    fun isInValues(cs: CharSequence): Boolean {
+        return values.any { it.contentEquals(cs) }
     }
 }
-```
-
-Here we have created a model class called ```SomeResource```. You can see that it is annotated with the ```@Singleton``` annotation, meaning that it will be instantiated once per application run and stored for when it is needed by our dependency injection framework, [Google Guice](https://github.com/google/guice/wiki/Motivation). We can then inject that ```SomeResource``` into any ```DocumentProcessor``` classes that need it. This is necessary because ```SomeResource``` needs to load data off the disk and store it in memory, something that we only want to do once, even if there are many threads processing documents.
+~~~
 
 ### Injecting resources using Java
 
-```java
-public class ExampleProcessorJava implements DocumentProcessor {
+~~~java
+import edu.umn.biomedicus.annotations.ComponentSetting;
+import edu.umn.biomedicus.sentences.Sentence;
+import edu.umn.nlpengine.Document;
+import edu.umn.nlpengine.DocumentTask;
+import javax.annotation.Nonnull;
+import javax.inject.Inject;
 
-  private final String setting;
-  private final SomeResource someResource;
+public class ExampleJavaTask implements DocumentTask {
+
+  private final boolean doSomething;
+  private final ExampleJavaResource resource;
 
   @Inject
-  public ExampleProcessorJava(
-      @Setting("examples.settingKey") String setting,
-      SomeResource someResource
+  ExampleJavaTask(
+      @ComponentSetting("example.doSomething") Boolean doSomething,
+      ExampleJavaResource resource
   ) {
-    this.setting = setting;
-    this.someResource = someResource;
+    this.doSomething = doSomething;
+    this.resource = resource;
   }
 
   @Override
-  public void process(@Nonnull Document document) throws BiomedicusException {
-    // get label indices
-    LabelIndex<Sentence> sentences = document.labelIndex(Sentence.class);
-    LabelIndex<ParseToken> parseTokens = document.labelIndex(ParseToken.class);
-
-    // iterate over sentences in the document
-    for (Sentence sentence : sentences) {
-      // get index of all the tokens in the sentence
-      LabelIndex<ParseToken> sentenceTokens = parseTokens.insideSpan(sentence);
-      for (ParseToken sentenceToken : sentenceTokens) {
-        if (someResource.checkSomething(sentenceToken.getText())) {
-          // do something
-        }
+  public void run(@Nonnull Document document) {
+    for (Sentence sentence : document.labelIndex(Sentence.class)) {
+      if (doSomething && resource.isInValues(sentence.getCoveredText())) {
+        // do something
       }
     }
-
   }
 }
-```
+~~~
 
 ### Injecting resources using Kotlin
 
-```kotlin
-class ExampleProcessor @Inject constructor(
-        @Setting("examples.settingKey") val setting: String,
-        val someResource: SomeResource
-) : DocumentProcessor {
-    override fun process(document: Document) {
-        // get label indices
-        val sentences = document.labelIndex<Sentence>()
-        val tokens = document.labelIndex<ParseToken>()
-
-        // iterate over all sentences in the document
-        for (sentence in sentences) {
-            // get index of all the tokens in the sentence
-            val sentenceTokens = tokens.insideSpan(sentence)
-            for (sentenceToken in sentenceTokens) {
-                if (someResource.checkSomething(sentenceToken.text)) {
-                    // do something
-                }
+~~~kotlin
+class ExampleKotlinTask @Inject constructor(
+    @ComponentSetting("example.doSomething") val doSomething: Boolean,
+    val resource: ExampleKotlinResource
+) : DocumentTask {
+    override fun run(document: Document) {
+        for (sentence in document.labelIndex<Sentence>()) {
+            val coveredText = sentence.coveredText ?: error("no covered text")
+            if (doSomething && resource.isInValues(coveredText)) {
+                // do something
             }
         }
     }
 }
-```
+~~~
 
+## Descriptor Examples
 
+### Full Descriptor
+~~~xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright (c) 2018 Regents of the University of Minnesota.
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<analysisEngineDescription xmlns="http://uima.apache.org/resourceSpecifier">
+  <frameworkImplementation>org.apache.uima.java</frameworkImplementation>
+  <primitive>true</primitive>
+
+  <!-- Do not change this -->
+  <annotatorImplementationName>
+    edu.umn.biomedicus.uima.adapter.PipelineComponentUimaAdapter
+  </annotatorImplementationName>
+  <!-- Biomedicus pipeline components are all run using this annotator-->
+
+  <analysisEngineMetaData>
+    <name>Example Java Task</name>
+    <description>An Example Java Task Processing Component for developers</description>
+    <version>${project.version}</version>
+    <vendor>${organization.name}</vendor>
+    <configurationParameters>
+      <configurationParameter>
+        <name>example.doSomething</name>
+        <type>Boolean</type>
+      </configurationParameter>
+      <configurationParameter>
+        <name>documentName</name>
+        <description>The name of the document to run this processor on.</description>
+        <type>String</type>
+        <mandatory>true</mandatory>
+      </configurationParameter>
+      <configurationParameter>
+        <name>pipelineComponent</name>
+        <description>The pipeline component class name.</description>
+        <type>String</type>
+        <mandatory>true</mandatory>
+      </configurationParameter>
+    </configurationParameters>
+    <configurationParameterSettings>
+      <nameValuePair>
+        <name>example.doSomething</name>
+        <value>
+          <boolean>true</boolean>
+        </value>
+      </nameValuePair>
+      <nameValuePair>
+        <name>documentName</name>
+        <value>
+          <string>Analysis</string>
+        </value>
+      </nameValuePair>
+      <nameValuePair>
+        <name>pipelineComponent</name>
+        <value>
+          <string>edu.umn.biomedicus.examples.ExampleJavaTask</string>
+        </value>
+      </nameValuePair>
+    </configurationParameterSettings>
+    <typeSystemDescription>
+      <imports>
+        <import name="edu.umn.biomedicus.types.TypeSystem"/>
+      </imports>
+    </typeSystemDescription>
+    <typePriorities>
+      <imports>
+        <import name="edu.umn.biomedicus.types.TypeSystemTypePriorities"/>
+      </imports>
+    </typePriorities>
+    <fsIndexCollection>
+      <imports>
+        <import name="edu.umn.biomedicus.types.IndexCollection"/>
+      </imports>
+    </fsIndexCollection>
+    <operationalProperties>
+      <modifiesCas>true</modifiesCas>
+      <multipleDeploymentAllowed>true</multipleDeploymentAllowed>
+      <outputsNewCASes>false</outputsNewCASes>
+    </operationalProperties>
+  </analysisEngineMetaData>
+
+  <externalResourceDependencies>
+    <externalResourceDependency>
+      <key>guiceInjector</key>
+      <description>The guice injector resource.</description>
+    </externalResourceDependency>
+  </externalResourceDependencies>
+
+  <resourceManagerConfiguration>
+    <externalResources>
+      <externalResource>
+        <name>guiceInjector</name>
+        <description>The guice resource.</description>
+        <customResourceSpecifier>
+          <resourceClassName>
+            edu.umn.biomedicus.uima.adapter.GuiceInjector
+          </resourceClassName>
+        </customResourceSpecifier>
+      </externalResource>
+    </externalResources>
+    <externalResourceBindings>
+      <externalResourceBinding>
+        <key>guiceInjector</key>
+        <resourceName>guiceInjector</resourceName>
+      </externalResourceBinding>
+    </externalResourceBindings>
+  </resourceManagerConfiguration>
+</analysisEngineDescription>
+~~~
