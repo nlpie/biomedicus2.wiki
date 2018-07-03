@@ -11,9 +11,12 @@ Above we can see in blue boxes all of the data structure types that can be creat
 * **Labeler** ([dokka](https://nlpie.github.io/biomedicus/doc/dokka/nlpengine/edu.umn.nlpengine/-labeler/index.html) [javadoc](https://nlpie.github.io/biomedicus/doc/javadoc/nlpengine/edu/umn/nlpengine/Labeler.html)): A class for creating labels of a specific type on a Document.
 * **LabelIndex** ([dokka](https://nlpie.github.io/biomedicus/doc/dokka/nlpengine/edu.umn.nlpengine/-label-index/index.html) [javadoc](https://nlpie.github.io/biomedicus/doc/javadoc/nlpengine/edu/umn/nlpengine/LabelIndex.html)): All of the labels of a specific type that have been attached to the document previously by a labeler in a pipeline component. A large number of methods for iterating those labels in different ways. Label indexes cannot be modified after the component that creates them using labeler.
 
-### Other Data Structures
+### Other Types
 * **TextRange** ([dokka](https://nlpie.github.io/biomedicus/doc/dokka/nlpengine/edu.umn.nlpengine/-text-range/index.html) [javadoc](https://nlpie.github.io/biomedicus/doc/javadoc/nlpengine/edu/umn/nlpengine/TextRange.html)): Interface for types to implement when they are relevant to some range / span of a text.
 * **Span** ([dokka](https://nlpie.github.io/biomedicus/doc/dokka/nlpengine/edu.umn.nlpengine/-span/index.html) [javadoc](https://nlpie.github.io/biomedicus/doc/javadoc/nlpengine/edu/umn/nlpengine/Span.html)): A concrete implementation of TextRange that only contains the range itself.
+
+### Standard implementations
+
 
 ## Retrieving and using LabelIndexes
 
