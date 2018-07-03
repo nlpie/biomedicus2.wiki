@@ -1,0 +1,20 @@
+## Getting started
+
+### Project structure
+
+BioMedICUS uses Maven as its build system and uses Maven convention for project structure. You can find more information about maven [here](https://maven.apache.org/guides/getting-started/index.html). BioMedICUS is split into a number of modules each in a subdirectory in the project's root directory:
+
+- nlpengine: Processing framework interfaces, core type system interfaces. Things that could be generalized to any NLP system.
+- biomedicus-core: Majority of processing components and logic for labeling types on text. The BioMedICUS "System".
+- biomedicus-rtf: Code for parsing RTF text.
+- biomedicus-uima: Code for running biomedicus using the UIMA framework.
+- biomedicus-distribution: Configuration and resources for packaging all of the above into distributions / installations.
+
+Furthermore, BioMedICUS has a number of maven artifacts that are either dependencies of BioMedICUS, or depend on it:
+
+*Dependencies*:
+- biomedicus-measures: https://github.com/nlpie/biomedicus-measures. Code for normalizing numbers in text and for detecting words that are unit of measurement words.
+- biomedicus-tokenizer: https://github.com/nlpie/biomedicus-tokenizer. Code for tokenizing text according to PTB rules.
+
+*Depend on biomedicus*:
+- biomedicus-gpl: https://github.com/nlpie/biomedicus-gpl. GPL licensed extensions to the BioMedICUS project. Components that make use of features of Stanford CoreNLP, which is GPL licensed.
