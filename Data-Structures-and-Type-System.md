@@ -75,8 +75,8 @@ import edu.umn.nlpengine.labelIndex
 fun run(document: Document) {
   val sentences = document.labelIndex<Sentence>()
   val tokens = document.labelIndex<ParseToken>()
-  for (sentence : sentences) {
-    for (token : tokens.insideSpan(sentence)) {
+  for (sentence in sentences) {
+    for (token in tokens.insideSpan(sentence)) {
       // do something with tokens
     }
   }
