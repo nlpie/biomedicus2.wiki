@@ -17,10 +17,13 @@ Above we can see in blue boxes all of the data structure types that can be creat
 
 ### Standard implementations
 
+## Labeler and LabelIndex Usage 
 
-## Retrieving and using LabelIndexes
+Labelers are designed so that you will have one pipeline component that is responsible for labeling one or more types, and after that pipeline component is finished the label index for that type is locked and cannot be modified. 
+
+### Labeler
 
 
 
-## Retrieving and using Labelers
+### LabelIndex
 
