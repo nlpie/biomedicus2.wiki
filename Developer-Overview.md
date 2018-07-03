@@ -28,3 +28,14 @@ The recommended IDE to work with BioMedICUS is IntelliJ IDEA. IntelliJ IDEA is d
 ### Code conventions
 
 BioMedICUS uses the [Java Google Style Guide](https://google.github.io/styleguide/javaguide.html) and JetBrain's Standard Kotlin [Coding Conventions](https://kotlinlang.org/docs/reference/coding-conventions.html)
+
+## Next Steps
+
+### Information about the BioMedICUS System
+
+- [[Pipeline Components]] - the components that are currently in the BioMedICUS system and locations of their code and descriptors.
+- [[Data Structures and Type System]] - the default data structures for storing text and the labels on that text.
+- [[System and Modules]] - the structure of code and how it gets included in the overall BioMedICUS system.
+- [[Adding a type]] - how to add new label types to the BioMedICUS type system.
+- [[Processing Components]] - general information about processing components and examples of how to add new processing components.
+- [[Configuration and Settings]] - how to configure BioMedICUS and BioMedICUS pipeline components.
