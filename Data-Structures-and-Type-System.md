@@ -22,7 +22,27 @@ Above we can see in blue boxes all of the data structure types that can be creat
 Labelers are designed so that you will have one pipeline component that is responsible for labeling one or more types, and after that pipeline component is finished the label index for that type is locked and cannot be modified. 
 
 ### Labeler
+To use a Labeler we retrieve the Labeler from the Document with the type of label. Then we create the label and use the addLabel method to add it to the Document.
+~Java~:
+~~~java
+public void run(Document document) {
+  Labeler<Sentence> labeler = document.getLabeler(Sentence.class);
+  Sentence sentence = new Sentence(0, 20);
+  labeler.add(sentence);
+  // Or
+  new Sentence(0, 20).addTo(labeler);
+}
+~~~
 
+~Kotlin~:
+~~kotlin
+import edu.umn.nlpengine.getLabeler
+
+fun run(document: Document) {
+  val labeler = document.getLabeler<Sentence>();
+  labeler.add(Sentence(0, 20))
+}
+~~~
 
 
 ### LabelIndex
