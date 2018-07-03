@@ -20,7 +20,6 @@
 - [[Data Structures and Type System]]
 - [[Processing Components]]
 - [[Adding a type]]
-- [[IntelliJ Setup]]
 - [[Configuration and Settings]]
 - [[Logging|Dev-logging]]
 - [[TagEx]]
