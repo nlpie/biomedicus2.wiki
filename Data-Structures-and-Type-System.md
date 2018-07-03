@@ -22,6 +22,30 @@ Above we can see in blue boxes all of the data structure types that can be creat
 * **StandardLabelIndex** and **DistinctLabelIndex**: The default implementations of LabelIndex which are each backed by an immutable sorted array of Labels.
 * **StandardLabeler**: Uses an unsorted ArrayList to store added Labels. When a LabelIndex of the same type is created to access the Labels, the array is sorted and at that point no more Labels can be added.
 
+## Adding and Retrieving documents from Artifact:
+
+Documents have immutable text and are created using a method which takes a name and the document text on the Artifact. Once the document has been created the text cannot be changed in order to prevent conflicts between the labels added to the document and the text of the document.
+
+*Java*:
+
+~~~java
+public void run(Artifact artifact) {
+  String someText = "This is an attachment to our original source that created the artifact.";
+  Document document = artifact.addDocument("Attachment", someText);
+}
+~~~
+
+Once Documents have been created they can be retrieved from the Artifact using their name:
+
+*Java*:
+
+~~~java
+public void run(Artifact artifact) {
+  // this will be the document we added to the Artifact in the task above.
+  Document document = artifact.getDocuments().get("Attachment");
+}
+~~~
+
 ## Labeler and LabelIndex Usage 
 
 Labelers are designed so that you will have one pipeline component that is responsible for labeling one or more types, and after that pipeline component is finished the label index for that type is locked and cannot be modified. 
