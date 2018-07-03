@@ -8,8 +8,8 @@ Above we can see in blue boxes all of the data structure types that can be creat
 * **Metadata** ([dokka](https://nlpie.github.io/biomedicus/doc/dokka/nlpengine/edu.umn.nlpengine/-metadata/index.html) [javadoc](https://nlpie.github.io/biomedicus/doc/javadoc/nlpengine/edu/umn/nlpengine/Metadata.html)): An interface that Artifacts and Documents implement that contains a string -> string map shared by an Artifact and all of its Documents for storing metadata shared by source piece of text and all of the data structures created from it.
 * **Document** ([dokka](https://nlpie.github.io/biomedicus/doc/dokka/nlpengine/edu.umn.nlpengine/-document/index.html) [javadoc](https://nlpie.github.io/biomedicus/doc/javadoc/nlpengine/edu/umn/nlpengine/Document.html)): A piece of text, either a source text itself or some kind of related text, and all of the Labels / Annotations on that text. Examples of related text where multiple documents would be required are translations, associated text from the same record, or gold standard labeled data. 
 * **Label** ([dokka](https://nlpie.github.io/biomedicus/doc/dokka/nlpengine/edu.umn.nlpengine/-label/index.html) [javadoc](https://nlpie.github.io/biomedicus/doc/javadoc/nlpengine/edu/umn/nlpengine/Label.html)): The interface for a range of text labeled with data about the text. Implemented as concrete subclasses like Sentence or ParseToken. Labels have two types:
- - Default: can be overlapping
- - Distinct: no overlaps allowed (like for sentences, tokens, paragraphs, etc.)
+  - Default: can be overlapping
+  - Distinct: no overlaps allowed (like for sentences, tokens, paragraphs, etc.)
 * **Labeler** ([dokka](https://nlpie.github.io/biomedicus/doc/dokka/nlpengine/edu.umn.nlpengine/-labeler/index.html) [javadoc](https://nlpie.github.io/biomedicus/doc/javadoc/nlpengine/edu/umn/nlpengine/Labeler.html)): A class for creating labels of a specific type on a Document.
 * **LabelIndex** ([dokka](https://nlpie.github.io/biomedicus/doc/dokka/nlpengine/edu.umn.nlpengine/-label-index/index.html) [javadoc](https://nlpie.github.io/biomedicus/doc/javadoc/nlpengine/edu/umn/nlpengine/LabelIndex.html)): All of the labels of a specific type that have been attached to the document previously by a labeler in a pipeline component. A large number of methods for iterating those labels in different ways. Label indexes cannot be modified after the component that creates them using labeler. They are implemented in different ways depending on whether the label is a default type or a distinct type.
 
@@ -18,6 +18,9 @@ Above we can see in blue boxes all of the data structure types that can be creat
 * **Span** ([dokka](https://nlpie.github.io/biomedicus/doc/dokka/nlpengine/edu.umn.nlpengine/-span/index.html) [javadoc](https://nlpie.github.io/biomedicus/doc/javadoc/nlpengine/edu/umn/nlpengine/Span.html)): A concrete implementation of TextRange that only contains the range itself.
 
 ### Standard implementations
+* **StandardArtifact** ([dokka](https://nlpie.github.io/biomedicus/doc/dokka/nlpengine/edu.umn.nlpengine/-standard-artifact/index.html) [javadoc](https://nlpie.github.io/biomedicus/doc/javadoc/nlpengine/edu/umn/nlpengine/StandardArtifact.html)): An implementation of Artifact that stores all Metadata, Document, and Label data on the JVM heap.
+* **StandardLabelIndex** and **DistinctLabelIndex**: The default implementations of LabelIndex which are each backed by an immutable sorted array of Labels.
+* **StandardLabeler**: Uses an unsorted ArrayList to store added Labels. When a LabelIndex of the same type is created to access the Labels, the array is sorted and at that point no more Labels can be added.
 
 ## Labeler and LabelIndex Usage 
 
