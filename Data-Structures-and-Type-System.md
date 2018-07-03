@@ -23,7 +23,7 @@ Labelers are designed so that you will have one pipeline component that is respo
 
 ### Labeler
 To use a Labeler we retrieve the Labeler from the Document with the type of label. Then we create the label and use the addLabel method to add it to the Document.
-~Java~:
+*Java*:
 ~~~java
 public void run(Document document) {
   Labeler<Sentence> labeler = document.getLabeler(Sentence.class);
@@ -34,7 +34,7 @@ public void run(Document document) {
 }
 ~~~
 
-~Kotlin~:
+*Kotlin*:
 ~~kotlin
 import edu.umn.nlpengine.getLabeler
 
