@@ -1,1 +1,0 @@
-BioMedICUS should work with minimal configuration with the IntelliJ IDEA Java IDE. Open "New Project from existing sources" or "Import Project", browse to the root biomedicus folder and select "Import project from external model" and select "Maven". The rest of the dialogs should use correct default settings.
