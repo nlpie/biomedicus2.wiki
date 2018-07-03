@@ -1,5 +1,7 @@
 ## Getting started
 
+BioMedICUS is written in the Java (JDK 8) and Kotlin (1.2) languages and runs on the JVM. You should be familiar with one or both of these languages. BioMedICUS uses the [Apache UIMA framework](https://uima.apache.org/) as its backend. You can find documentation for the version of UIMA that BioMedICUS uses [here](https://uima.apache.org/d/uimaj-2.10.2/index.html). You should be familiar with how UIMA descriptors and pipelines work.
+
 ### Project structure
 
 BioMedICUS uses Maven as its build system and uses Maven convention for project structure. You can find more information about maven [here](https://maven.apache.org/guides/getting-started/index.html). BioMedICUS is split into a number of modules each in a subdirectory in the project's root directory:
@@ -18,3 +20,7 @@ Furthermore, BioMedICUS has a number of maven artifacts that are either dependen
 
 *Depend on biomedicus*:
 - biomedicus-gpl: https://github.com/nlpie/biomedicus-gpl. GPL licensed extensions to the BioMedICUS project. Components that make use of features of Stanford CoreNLP, which is GPL licensed.
+
+### Recommended IDE
+
+The recommended IDE to work with BioMedICUS is IntelliJ IDEA. 
