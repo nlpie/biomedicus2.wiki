@@ -23,4 +23,8 @@ Furthermore, BioMedICUS has a number of maven artifacts that are either dependen
 
 ### Recommended IDE
 
-The recommended IDE to work with BioMedICUS is IntelliJ IDEA. 
+The recommended IDE to work with BioMedICUS is IntelliJ IDEA. IntelliJ IDEA is developed by JetBrains, who also develop the Kotlin language, which BioMedICUS uses. There is a free Community Edition available [here](https://www.jetbrains.com/idea/download/). BioMedICUS should work with minimal configuration with the IntelliJ IDEA Java IDE. Open "New Project from existing sources" or "Import Project", browse to the root biomedicus folder and select "Import project from external model" and select "Maven". The rest of the dialogs should use correct default settings.
+
+### Code conventions
+
+BioMedICUS uses the [Java Google Style Guide](https://google.github.io/styleguide/javaguide.html) and JetBrain's Standard Kotlin [Coding Conventions](https://kotlinlang.org/docs/reference/coding-conventions.html)
