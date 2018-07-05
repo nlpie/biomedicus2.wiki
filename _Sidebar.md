@@ -7,6 +7,7 @@
 - [[Configuration|Configuration-and-runtime-environment]]
 - [[Standard Types]]
 - [[UIMA Descriptors]]
+- [[Logging]]
 
 # Features
 - [[TagEx|TagEx-overview]]
@@ -18,7 +19,6 @@
 - [[Adding a type]]
 - [[Processing Components]]
 - [[Configuration and Settings]]
-- [[Logging|Dev-logging]]
 
 ### Components
 - [[TagEx]]
