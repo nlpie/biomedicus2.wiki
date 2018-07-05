@@ -3,8 +3,7 @@
 - [[Installation / Getting Started|Installation]]
 - [[Headless Installation]]
 - [[Running BioMedICUS Examples|Running-BioMedICUS]]
-- [[Available Components]]
-- [[Standard Types]]
+- [[Components and Outputs]]
 - [[Configuration and logging]]
 - [[Performance and Memory Considerations]]
 
