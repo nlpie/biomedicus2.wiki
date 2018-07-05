@@ -4,11 +4,9 @@
 - [[Headless Installation]]
 - [[Running BioMedICUS Examples|Running-BioMedICUS]]
 - [[Available Components]]
-- [[Performance and Memory Considerations]]
 - [[Standard Types]]
-- [[UIMA Descriptors]]
-- [[Configuration|Configuration-and-runtime-environment]]
-- [[Logging]]
+- [[Configuration and logging|Configuration-and-runtime-environment]]
+- [[Performance and Memory Considerations]]
 
 # Features
 - [[TagEx|TagEx-overview]]
