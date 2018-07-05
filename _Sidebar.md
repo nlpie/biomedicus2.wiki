@@ -25,7 +25,7 @@
 - [[Logging|Dev-logging]]
 - [[TagEx]]
 
-### Training Models
+### [[Data Models]]
 - [[Building vocabulary]]
 - [[Training TnT Part-of-speech tagger]]
 - [[Training acronym annotator|]]
