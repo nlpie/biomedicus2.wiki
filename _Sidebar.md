@@ -22,7 +22,10 @@
 - [[Processing Components]]
 - [[Configuration and Settings]]
 - [[Logging|Dev-logging]]
+
+### Components
 - [[TagEx]]
+- [[Social History]]
 
 ### [[Data Models]]
 - [[Building vocabulary]]
