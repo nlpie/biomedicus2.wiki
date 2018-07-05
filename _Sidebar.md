@@ -3,10 +3,11 @@
 - [[Installation / Getting Started|Installation]]
 - [[Headless Installation]]
 - [[Running BioMedICUS Examples|Running-BioMedICUS]]
+- [[Available Components]]
 - [[Performance and Memory Considerations]]
-- [[Configuration|Configuration-and-runtime-environment]]
 - [[Standard Types]]
 - [[UIMA Descriptors]]
+- [[Configuration|Configuration-and-runtime-environment]]
 - [[Logging]]
 
 # Features
@@ -21,6 +22,8 @@
 - [[Configuration and Settings]]
 
 ### Components
+- [[Readers]
+- [[Rtf]]
 - [[TagEx]]
 - [[Social History]]
 
