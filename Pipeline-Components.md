@@ -1,8 +1,8 @@
-## Pipeline Components
+# Pipeline Components
 - [Readers](#readers)
 - [RTF Pipeline](#rtf-pipeline)
 - [Default Clinical Documents Pipeline](#default-pipeline)
-- [Social History Pipeline]
+- [Social History Pipeline](#social-history)
 - [Writers](#writers)
 
 ## Readers
