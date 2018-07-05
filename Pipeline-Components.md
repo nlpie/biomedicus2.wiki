@@ -5,7 +5,7 @@
 - [Social History Pipeline](#social-history)
 - [Writers](#writers)
 
-## Readers / Artifact Sources
+## Readers / [[Artifact|Data-Structures-and-Type-System]] Sources
 
 ### Text Files Artifact Source
 
