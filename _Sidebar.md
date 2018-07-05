@@ -14,8 +14,7 @@
 # Features
 - [[TagEx|TagEx-overview]]
 
-# Developer
-- [[Developer Overview]]
+# [[Developer|developer-overview]]
 - [[Building from Source]]
 - [[Data Structures and Type System]]
 - [[System and Modules]]
