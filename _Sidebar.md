@@ -5,7 +5,7 @@
 - [[Running BioMedICUS Examples|Running-BioMedICUS]]
 - [[Available Components]]
 - [[Standard Types]]
-- [[Configuration and logging|Configuration-and-runtime-environment]]
+- [[Configuration and logging]]
 - [[Performance and Memory Considerations]]
 
 # Features
