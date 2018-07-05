@@ -5,8 +5,6 @@
 - [[Running BioMedICUS Examples|Running-BioMedICUS]]
 - [[Performance and Memory Considerations]]
 - [[Configuration|Configuration-and-runtime-environment]]
-- [[Pipeline Components]]
-- [[Model Files]]
 - [[Standard Types]]
 - [[Logging]]
 - [[UIMA Descriptors]]
