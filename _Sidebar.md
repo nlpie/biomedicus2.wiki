@@ -6,7 +6,6 @@
 - [[Performance and Memory Considerations]]
 - [[Configuration|Configuration-and-runtime-environment]]
 - [[Standard Types]]
-- [[Logging]]
 - [[UIMA Descriptors]]
 
 # Features
