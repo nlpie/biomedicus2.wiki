@@ -5,7 +5,33 @@
 - [Social History Pipeline](#social-history)
 - [Writers](#writers)
 
-## Readers
+## Readers / Artifact Sources
+
+### Text Files Artifact Source
+
+Creates a collection for processing by reading files in a directory, storing their plain text file contents into a specific Document name on each artifact.
+
+<dl>
+  <dt>Status</dt>
+  <dd>Implemented and deployed</dd>
+  <dt>Implementation location</dt>
+  <dd>biomedicus-core/src/main/java/edu/umn/biomedicus/io/TextFilesArtifactSource.java</dt>
+  <dt>Descriptor</dt>
+  <dd>desc/cr/TextFilesArtifactSource.xml</dd>
+</dl>
+
+### JDBC Artifact Source
+
+Creates a collection for processing by running a query against a database table using JDBC, using one column as the text of a Document, and allowing for other columns to be stored as Metadata.
+
+<dl>
+  <dt>Status</dt>
+  <dd>Implemented and deployed</dd>
+  <dt>Implementation location</dt>
+  <dd>biomedicus-core/src/main/java/edu/umn/biomedicus/io/JdbcArtifactSource.java</dt>
+  <dt>Descriptor</dt>
+  <dd>desc/cr/JdbcArtifactSource.xml</dd>
+</dl>
 
 ## RTF Pipeline
 
