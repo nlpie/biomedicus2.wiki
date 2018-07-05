@@ -24,11 +24,11 @@ After downloading BioMedICUS or installing using the Maven build system, there w
 *   bin: scripts for running biomedicus tools or uima tools with the correct classpath for biomedicus
     
     -   AV.sh run the UIMA Annotation Viewer.
-        [UIMA help](https://uima.apache.org/d/uimaj-2.6.0/tools.html#ugr.tools.annotation_viewer)
+        [UIMA help](https://uima.apache.org/d/uimaj-current/tools.html#ugr.tools.annotation_viewer)
     -   CPM.sh run the UIMA Collection Processing Engine Configurator.
-        [UIMA help](https://uima.apache.org/d/uimaj-2.6.0/tools.html#ugr.tools.cpe)
+        [UIMA help](https://uima.apache.org/d/uimaj-current/tools.html#ugr.tools.cpe)
     -   CVD.sh run the UIMA CAS Visual Debugger.
-        [UIMA help](https://uima.apache.org/d/uimaj-2.6.0/tools.html#ugr.tools.cvd)
+        [UIMA help](https://uima.apache.org/d/uimaj-current/tools.html#ugr.tools.cvd)
     -   runClass.sh run any executable java class within the biomedicus classpath
     -   runCPE.sh run a cpe desciptor directly without opening the visual interface
 
@@ -43,18 +43,11 @@ After successful installation is completed, the simplest way to start is to use 
 UIMA provided graphical user interface - Collection Processing Manager (CPM).
 
 To run the Collection Processing Manager, open a terminal, and browse to the root folder of the BioMedICUS installation
-
- - Downloaded BioMedICUS:
-    
-     cd {folder biomedicus was extracted to}/biomedicus-distribution-1.6.0-release/
- 
- - Built BioMedICUS:
-  
-     cd {folder biomedicus was checked out to}/biomedicus/biomedicus-distribution/target/biomedicus-distribution-1.6.0-release/   
+  If you built BioMedICUS from source this will be located in ```biomedicus-distribution/target/biomedicus-distribution-2.0.0-release/```
 
 Next, run the CPM.sh shell script:
 
-    ./bin/CPM.sh
+    bin/CPM.sh
 
 ### Selecting example CPE Descriptors
 
@@ -62,7 +55,7 @@ If you have a cpe descriptor file already created, you can load the CPM descript
 CPM and selecting "Open CPE Descriptor." From there a file dialog will popup and you can browse to your CPE Descriptor
 file. BioMedICUS comes with a pre-built CPE Descriptor file, located at:
 
-     biomedicus-*-release/examples/plaintext/PlainTextCPM_Example.xml
+     examples/plaintext/PlainTextCPM_Example.xml
 
 ### Viewing results
 
