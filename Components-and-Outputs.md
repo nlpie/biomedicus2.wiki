@@ -166,6 +166,8 @@ Descriptor location: ae/annotator/DetectModifiers.xml
 
 # Measures Pipeline 
 
+New in 2.0.
+
 Components
 - [Numbers](#numbers)
 - [Number Ranges](#number-ranges)
