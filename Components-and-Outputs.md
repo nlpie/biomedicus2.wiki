@@ -29,6 +29,8 @@ Components
 
 ## Token Candidates
 
+New in 2.0.
+
 Splits tokens according the Penn-treebank rules, doesn't split sentence-terminating periods since this is run before Sentences are available.
 
 Descriptor location: ae/annotator/DetectTokenCandidates.xml
@@ -207,5 +209,25 @@ Descriptor location: ae/annotator/measures/IndefiniteQuantifierDetector.xml
 - **biomedicus.v2.IndefiniteQuantifierCue**
   - type: String - either LEFT, RIGHT, or LOCAL for values less than, greater than, or around a number
 - **biomedicus.v2.FuzzyValue** - a fuzzy indefinite quantity like "some", "many", "a few", "a couple"
+
+## Quantifiers
+
+Creates quantifiers from a ruleset including an optional indefinite quantifier cue and a number, number range, or fuzzy value. 
+
+Descriptor location: ae/annotator/measures/QuantifierDetector.xml
+
+- **biomedicus.v2.Quantifier** 
+
+## Standalone Quantifiers
+
+Detects words that are quantifiers on their own like "few", "heavy", "minimal", "significant". Unlike Quantifiers above these generally do not have a unit of measure attached.
+
+Descriptor location: ae/annotator/measures/StandaloneQuantifierDetector.xml
+
+- **biomedicus.v2.StandaloneQuantifier**
+
+
+
+Detects words that stand on their own as quantifiers
 
 
