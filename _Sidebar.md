@@ -19,7 +19,7 @@
 - [[Configuration and Settings]]
 
 ### Components
-- [[Readers]
+- [[Readers]]
 - [[Rtf]]
 - [[TagEx]]
 - [[Social History]]
