@@ -166,4 +166,44 @@ Descriptor location: ae/annotator/DetectModifiers.xml
 
 # Measures Pipeline 
 
+Components
+- [Numbers](#numbers)
+- [Number Ranges](#number-ranges)
+- [Indefinite Quantifier Cues](#indefinite-quantifier-cues)
+- [Quantifiers](#quantifiers)
+- [Standalone Quantifiers](#standalone-quantifiers)
+- [Time Units](#time-units)
+- [Time Frequency Units](#time-frequency-units)
+
+## Numbers
+
+Uses the [biomedicus-measures](https://github.org/nlpie/biomedicus-measures) rule-based number detector to detect and normalize instances of numbers in text either in English numerals or decimal numerals.
+
+Descriptor location: ae/annotator/measures/DetectNumbers.xml
+
+- **biomedicus.v2.Number** - a number in text
+  - numerator: String - BigDecimal serialized string of the number's numerator
+  - denominator: String - BigDecimal serialized string of the number's denominator
+  - numberType: NumberType - an enum representing whether the number is cardinal, ordinal, a fraction, or a decimal
+
+## Number Ranges
+
+Uses a set of rules to detect value ranges between two numbers.
+
+Descriptor location: ae/annotator/measures/NumberRangeLabeler.xml
+
+- **biomedicus.v2.NumberRange**
+  - lower: BigDecimal/String - the lower bound of the number range
+  - upper: BigDecimal/String - the upper bound of the number range
+
+## Indefinite Quantifier Cues
+
+Detects words that indicate a value less than, more than, around a number or a some fuzzy indefinite quantity.
+
+Descriptor location: ae/annotator/measures/IndefiniteQuantifierDetector.xml
+
+- **biomedicus.v2.IndefiniteQuantifierCue**
+  - type: String - either LEFT, RIGHT, or LOCAL for values less than, greater than, or around a number
+- **biomedicus.v2.FuzzyValue** - a fuzzy indefinite quantity like "some", "many", "a few", "a couple"
+
 
