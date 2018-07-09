@@ -150,7 +150,7 @@ vocabulary
 
 ## Configuration
 
-BioMedICUS is configured by files in the "config" folder, the main configuration being the "biomedicusConfiguration.yml" file. More information about configuring BioMedICUS can be found on the [[Configuration|Configuration-and-runtime-environment]] page.
+BioMedICUS is configured by files in the "config" folder, the main configuration being the "biomedicusConfiguration.yml" file. More information about configuring BioMedICUS can be found on the [[Configuration and Logging]] page.
 
 ## Launching BioMedICUS Outside of "bin/" Scripts
 
