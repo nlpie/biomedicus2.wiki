@@ -87,15 +87,21 @@ After downloading the above packages you should have two zip files:
 
 Extract the distribution zip, this will be your BioMedICUS installation.
 
-```unzip -d biomedicus biomedicus-distribution-2.0.0-release.zip```
+```
+unzip -d biomedicus biomedicus-distribution-2.0.0-release.zip
+```
 
 Navigate to the biomedicus directory.
 
-```cd biomedicus```
+```
+cd biomedicus
+```
 
 Unzip biomedicus-data-* into a data directory in the biomedicus directory.
 
-```unzip -d data ../biomedicus-data-*.zip```
+```
+unzip -d data ../biomedicus-data-*.zip
+```
 
 Your root biomedicus directory should contain the following files and folders
 
