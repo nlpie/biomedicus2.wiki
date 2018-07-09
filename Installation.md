@@ -35,13 +35,20 @@ The following environment variables need to be set:
         source .bash_profile
 
     *   Try 'echo $JAVA_HOME' to make sure the environment is pointing to the right Java version (currently 1.8.0)
+    *   ```java -version``` should display something like the following
+
+```
+java version "1.8.0_144"
+Java(TM) SE Runtime Environment (build 1.8.0_144-b01)
+Java HotSpot(TM) 64-Bit Server VM (build 25.144-b01, mixed mode)
+```
  
 
-## Getting BioMedICUS
+## Step 1: Getting BioMedICUS
 
 ### Option A [Recommended]: Install prebuilt version of BioMedICUS
 
-Download a "biomedicus-distribution-VERSION-release.zip" file from [https://github.com/nlpie/biomedicus/releases](https://github.com/nlpie/biomedicus/releases) and extract to your system. This folder contains the files necessary for running BioMedICUS.
+Download a "biomedicus-distribution-VERSION-release.zip" file from [https://github.com/nlpie/biomedicus/releases](https://github.com/nlpie/biomedicus/releases).
 
 ### Option B: Compile and install from source code
 
@@ -56,7 +63,7 @@ Notes:
 *    You will need to build BioMedICUS after cloning, further instructions on that are located [here](https://github.com/nlpie/biomedicus/wiki/Building-from-source).
 
 
-## Downloading Large Model Files
+## Step 2: Downloading Large Model Files
 
 BioMedICUS requires a corresponding set of data files. There are two options for data models for BioMedICUS.
 
@@ -70,9 +77,70 @@ This option does not contain some sources that the previous option has, but can 
 
 #### https://github.com/nlpie/biomedicus/releases
 
-## Installing Large Model Files
+## Step 3: Extract system and data files
 
-After choosing an option, extract all the files from the downloaded zip into a folder named "data" in the root directory of the BioMedICUS system above.
+After downloading the above packages you should have two zip files:
+
+- biomedicus-distribution-2.0.0-release.zip (~30mb)
+
+- biomedicus-data-2.0.0-umls-license-required.zip or biomedicus-data-2.0.0-umls.zip (~1.3gb)
+
+Extract the distribution zip, this will be your BioMedICUS installation.
+
+```unzip -d biomedicus biomedicus-distribution-2.0.0-release.zip```
+
+Navigate to the biomedicus directory.
+
+```cd biomedicus```
+
+Unzip biomedicus-data-* into a data directory in the biomedicus directory.
+
+```unzip -d data ../biomedicus-data-*.zip```
+
+Your root biomedicus directory should contain the following files and folders
+
+*Results of ```ls -1```*
+```
+Dockerfile
+LICENSE.txt
+NOTICE.txt
+README.md
+bin
+config
+data
+desc
+examples
+lib
+logs
+```
+
+After installation your data directory should contain the following
+
+*Results of ```ls -1```*
+
+```
+LICENSE.txt
+NOTICE.txt
+README.md
+UMLS-NOTICE.txt
+acronym
+acronym-alignment
+acronym-orthographic
+conceptFilters
+concepts
+family
+measures
+normalization
+opennlp
+sections
+semnetwork
+sh
+spell
+stopwords
+time
+tnt
+vocabulary
+```
 
 ## Configuration
 
