@@ -1,11 +1,14 @@
 Overview
 ========================================================================================================================
 
-NLP-ADAPT-KUBE (Artifact Discovery and Preparation Toolkit for Kubernetes) is a system for large-scale text ensemble processing of biomedical and clinical reports. The system is being developed by the Natural Language Processing and Information Extraction program at the University of Minnesota Institute for Health Informatics.
-This is a collaborative project that aims to serve biomedical and clinical researchers; it will allow users to use custom annotation developed with NLP-ADAPT-VM to process large amounts of data at scale.
+The BioMedical Information Collection and Understanding System (BioMedICUS) is a system for large-scale text analysis and processing of biomedical and clinical reports. The system is being developed by the Natural Language Processing and Information Extraction program at the University of Minnesota Institute for Health Informatics. This is a collaborative project that aims to serve biomedical and clinical researchers, allowing for customization with different texts.
 
 Project Goals
-- Scalability and performance. NLP-ADAPT-KUBE is designed to process millions of notes across multiple nodes using distributed parallelization. 
+
+Scalability and performance. We use BioMedICUS to process millions of notes here at the University of Minnesota. To do this we need BioMedICUS to have high throughput and to support both machine-level and distributed parallelization.
+Usability. We try to minimize dependencies and prerequisites that BioMedICUS requires. We release under the permissive Apache 2.0 license and pay close attention to intellectual property issues.
+
+To see what tasks the system supports, look at Components and Outputs. If you are looking for a jumping-in point, see Installation.
 
 Contact and Support
 ========================================================================================================================
